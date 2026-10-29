@@ -45,19 +45,12 @@ function loadDotEnv(filePath) {
  */
 function getDefaultAllowedRoots() {
   const home = os.homedir();
-  const candidates = [
+  return [
     path.join(home, 'Documents'),
     path.join(home, 'Downloads'),
     path.join(home, 'Desktop'),
     path.join(home, 'Pictures'),
   ];
-  return candidates.filter((dir) => {
-    try {
-      return fs.existsSync(dir);
-    } catch {
-      return false;
-    }
-  });
 }
 
 /**
@@ -66,6 +59,7 @@ function getDefaultAllowedRoots() {
  */
 function normalizeAllowedRoots(configuredRoots) {
   let roots = [];
+  const isExplicit = configuredRoots !== null && configuredRoots !== undefined && (typeof configuredRoots !== 'string' || configuredRoots.trim() !== '');
   if (Array.isArray(configuredRoots)) {
     roots = configuredRoots;
   } else if (typeof configuredRoots === 'string' && configuredRoots.trim()) {
@@ -79,6 +73,10 @@ function normalizeAllowedRoots(configuredRoots) {
   const sysRoot = (process.env.SystemRoot || 'C:\\Windows').toLowerCase();
 
   for (let r of roots) {
+    if (typeof r !== 'string' || !r.trim()) continue;
+    // Expand %ENV% variables
+    r = r.trim().replace(/%([^%]+)%/g, (m, v) => process.env[v] ?? m);
+    // Expand ~
     if (r === '~' || r.startsWith('~/') || r.startsWith('~\\')) {
       r = path.join(home, r.slice(1));
     }
@@ -99,16 +97,20 @@ function normalizeAllowedRoots(configuredRoots) {
     // Refuse entire home directory itself as a blanket search root
     if (lower === path.resolve(home).toLowerCase()) continue;
 
-    try {
-      if (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()) {
-        if (!validRoots.includes(resolved)) validRoots.push(resolved);
-      }
-    } catch {
-      // Inaccessible or missing folder skipped
+    if (!validRoots.includes(resolved)) {
+      validRoots.push(resolved);
     }
   }
 
-  return validRoots.length > 0 ? validRoots : getDefaultAllowedRoots();
+  if (validRoots.length > 0) {
+    return validRoots;
+  }
+
+  if (isExplicit) {
+    return [];
+  }
+
+  return getDefaultAllowedRoots();
 }
 
 /**

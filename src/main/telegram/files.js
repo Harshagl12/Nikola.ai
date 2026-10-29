@@ -42,6 +42,28 @@ class FileService {
   }
 
   /**
+   * Returns the list of allowed search roots with their current filesystem status.
+   * Does not create, delete, or modify any files.
+   * @returns {Array<{ path: string, available: boolean, statusText: string }>}
+   */
+  getAllowedRootsStatus() {
+    return this.allowedRoots.map((rootPath) => {
+      try {
+        if (!fs.existsSync(rootPath)) {
+          return { path: rootPath, available: false, statusText: 'Folder does not exist' };
+        }
+        const st = fs.statSync(rootPath);
+        if (!st.isDirectory()) {
+          return { path: rootPath, available: false, statusText: 'Path is not a directory' };
+        }
+        return { path: rootPath, available: true, statusText: 'Available' };
+      } catch (err) {
+        return { path: rootPath, available: false, statusText: `Inaccessible: ${err.message}` };
+      }
+    });
+  }
+
+  /**
    * Checks whether a canonical path is strictly contained within any allowed root.
    */
   isPathAllowed(targetPath) {

@@ -18,6 +18,7 @@ Telegram Remote Access was implemented as a modular subsystem running strictly i
 - `/system` — Returns Windows OS version, architecture, machine hostname, uptime, CPU model/cores, and RAM metrics.
 - `/storage` — Direct OS storage metrics per drive (A–Z) using native `fs.statfsSync`, reporting total capacity, free space, and usage percentage.
 - `/screenshot` — On-demand desktop screen capture sent as a photo to the authorized chat.
+- `/folders` — Lists the exact allowed search roots and their filesystem availability (`Available` vs `Folder does not exist`).
 - `/find "name"` — Case-insensitive search across configured allowed folders for filenames containing the text.
 - `/find "name" --starts-with` — Prefix search across configured allowed folders.
 - `/get <number>` — Downloads a numbered file from the latest search results for the authorized chat/user.
@@ -164,16 +165,23 @@ Result:
 ✔ oversized files are rejected before transfer (20.0742ms)
 ✔ telegram transport safely chunks messages exceeding 4000 characters (1.1087ms)
 ✔ TelegramService lifecycle and update processing (114.7926ms)
-✔ commands run in a real PowerShell: output, exit codes, errors, and the folder carries over (2756.6072ms)
-✔ a server's localhost address is picked up from its output (548.6639ms)
-ℹ tests 90
+✔ /folders outputs readable list of allowed roots with correct existence status (18.3755ms)
+✔ /folders returns clear message when no valid roots are configured (0.4662ms)
+✔ folder resolution handles custom roots, ~, and environment variables (1.6706ms)
+✔ folder resolution falls back to default user folders when roots omitted or empty (0.9954ms)
+✔ folder resolution rejects drive roots and system directories (0.6143ms)
+✔ unauthorized users are rejected when calling /folders (0.4323ms)
+✔ correct command routing for /folders and /folders@BotName (0.27ms)
+✔ commands run in a real PowerShell: output, exit codes, errors, and the folder carries over (2624.5889ms)
+✔ a server's localhost address is picked up from its output (489.5701ms)
+ℹ tests 97
 ℹ suites 0
-ℹ pass 90
+ℹ pass 97
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 7242.4765
+ℹ duration_ms 7109.7218
 ```
 
 ---

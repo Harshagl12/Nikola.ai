@@ -16,6 +16,7 @@ Let an explicitly authorized user interact with their own running Bigfoot Window
 | `/system` | Return supported OS, uptime, CPU and memory metrics. |
 | `/storage` | Return free/total space and used percentage for each accessible drive. |
 | `/screenshot` | Capture the current desktop on demand and send it to the requesting authorized chat. |
+| `/folders` | List the exact allowed search roots and their filesystem availability. |
 | `/find "text"` | Search filenames containing the literal text in configured roots. |
 | `/find "text" --starts-with` | Search filenames beginning with the literal text in configured roots. |
 | `/get 1` | Send a file identified by the most recent search result number for that same authorized chat/user. |

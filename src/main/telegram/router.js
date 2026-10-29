@@ -13,6 +13,7 @@ const IMPLEMENTED_COMMANDS = [
   { command: '/system', description: 'Return Windows operating system, CPU, RAM, and uptime metrics.' },
   { command: '/storage', description: 'Display available drives, capacities, free space, and usage.' },
   { command: '/screenshot', description: 'Capture the desktop on demand and send the image.' },
+  { command: '/folders', description: 'List the exact allowed search folders and their availability.' },
   { command: '/find "name"', description: 'Find files containing the text in configured folders.' },
   { command: '/find "name" --starts-with', description: 'Find files beginning with the text in configured folders.' },
   { command: '/get <number>', description: 'Retrieve a file by search result number (e.g. /get 1).' },
@@ -114,6 +115,8 @@ class CommandRouter {
         return this._cmdStorage(chatId);
       case '/screenshot':
         return this._cmdScreenshot(chatId, fromId);
+      case '/folders':
+        return this._cmdFolders(chatId);
       case '/find':
         return this._cmdFind(chatId, fromId, tokens, argsString);
       case '/get':
@@ -164,6 +167,7 @@ class CommandRouter {
       `• \`/system\` — Windows OS, CPU, RAM and uptime metrics`,
       `• \`/storage\` — Drives and free space`,
       `• \`/screenshot\` — Capture desktop on demand`,
+      `• \`/folders\` — Allowed search folders and their availability`,
       `• \`/recent\` — Recently modified files in allowed folders`,
       `• \`/ls "folder"\` — Browse an allowed folder`,
       `• \`/cancel\` — Cancel an active search or transfer`,
@@ -228,6 +232,24 @@ class CommandRouter {
     } catch (err) {
       await this.transport.sendMessage(chatId, `⚠️ ${err.message}`);
     }
+  }
+
+  async _cmdFolders(chatId) {
+    const statuses = this.fileService.getAllowedRootsStatus();
+    if (!statuses || statuses.length === 0) {
+      await this.transport.sendMessage(
+        chatId,
+        '⚠️ No valid search folders are currently configured or available.'
+      );
+      return;
+    }
+
+    const lines = ['📁 *Allowed Search Folders*'];
+    for (const item of statuses) {
+      lines.push(`- \`${item.path}\` — ${item.statusText}`);
+    }
+
+    await this.transport.sendMessage(chatId, lines.join('\n'), { parseMode: 'Markdown' });
   }
 
   async _cmdFind(chatId, fromId, tokens, rawArgs) {

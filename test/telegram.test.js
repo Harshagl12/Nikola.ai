@@ -228,7 +228,7 @@ test('/commands accurately lists all implemented commands', async () => {
     // Check every required command is present in /commands output
     const required = [
       '/start', '/help', '/commands', '/status', '/system', '/storage',
-      '/screenshot', '/find', '/get', '/ls', '/recent', '/cancel',
+      '/screenshot', '/folders', '/find', '/get', '/ls', '/recent', '/cancel',
     ];
     for (const cmd of required) {
       assert.ok(text.includes(cmd), `Expected /commands to include ${cmd}`);
@@ -680,4 +680,126 @@ test('TelegramService lifecycle and update processing', async () => {
   } finally {
     tFs.cleanup();
   }
+});
+
+test('/folders outputs readable list of allowed roots with correct existence status', async () => {
+  const tFs = createTestFs();
+  try {
+    const transport = createMockTransport();
+    const auth = new TelegramAuth({ allowedUserId: '100', allowedChatId: '100' });
+    const nonExistentPath = path.join(tFs.root, 'NonExistentFolder');
+    const fileService = new FileService({ allowedRoots: [tFs.docs, nonExistentPath] });
+    const screenshotService = new ScreenshotService({ captureFn: async () => Buffer.from('png') });
+
+    const router = new CommandRouter({
+      transport,
+      auth,
+      fileService,
+      screenshotService,
+    });
+
+    await router.handleCommand('100', '100', '/folders');
+    assert.equal(transport.sentMessages.length, 1);
+    const text = transport.sentMessages[0].text;
+
+    // Check header
+    assert.ok(text.includes('Allowed Search Folders'));
+    // Existing folder reported as Available
+    assert.ok(text.includes(`\`${tFs.docs}\` — Available`));
+    // Non-existent folder reported as Folder does not exist
+    assert.ok(text.includes(`\`${nonExistentPath}\` — Folder does not exist`));
+  } finally {
+    tFs.cleanup();
+  }
+});
+
+test('/folders returns clear message when no valid roots are configured', async () => {
+  const transport = createMockTransport();
+  const auth = new TelegramAuth({ allowedUserId: '100', allowedChatId: '100' });
+  const fileService = new FileService({ allowedRoots: [] });
+  const screenshotService = new ScreenshotService({ captureFn: async () => Buffer.from('png') });
+
+  const router = new CommandRouter({
+    transport,
+    auth,
+    fileService,
+    screenshotService,
+  });
+
+  await router.handleCommand('100', '100', '/folders');
+  assert.equal(transport.sentMessages.length, 1);
+  assert.ok(transport.sentMessages[0].text.includes('No valid search folders are currently configured or available'));
+});
+
+test('folder resolution handles custom roots, ~, and environment variables', () => {
+  const { normalizeAllowedRoots } = require('../src/main/telegram/config');
+  const home = os.homedir();
+
+  // Test ~ resolution
+  const customRoots = normalizeAllowedRoots('~/Documents,~/Downloads');
+  assert.ok(customRoots.includes(path.join(home, 'Documents')));
+  assert.ok(customRoots.includes(path.join(home, 'Downloads')));
+
+  // Test %ENV% resolution
+  process.env.TEST_BIGFOOT_DIR = path.join(home, 'TestCustomDir');
+  try {
+    const envRoots = normalizeAllowedRoots('%TEST_BIGFOOT_DIR%,~/Projects');
+    assert.ok(envRoots.includes(path.join(home, 'TestCustomDir')));
+    assert.ok(envRoots.includes(path.join(home, 'Projects')));
+  } finally {
+    delete process.env.TEST_BIGFOOT_DIR;
+  }
+});
+
+test('folder resolution falls back to default user folders when roots omitted or empty', () => {
+  const { normalizeAllowedRoots, getDefaultAllowedRoots } = require('../src/main/telegram/config');
+  const home = os.homedir();
+
+  const defaults = getDefaultAllowedRoots();
+  assert.deepEqual(defaults, [
+    path.join(home, 'Documents'),
+    path.join(home, 'Downloads'),
+    path.join(home, 'Desktop'),
+    path.join(home, 'Pictures'),
+  ]);
+
+  // When omitted (null / undefined / empty string)
+  assert.deepEqual(normalizeAllowedRoots(null), defaults);
+  assert.deepEqual(normalizeAllowedRoots(undefined), defaults);
+  assert.deepEqual(normalizeAllowedRoots(''), defaults);
+  assert.deepEqual(normalizeAllowedRoots('   '), defaults);
+});
+
+test('folder resolution rejects drive roots and system directories', () => {
+  const { normalizeAllowedRoots } = require('../src/main/telegram/config');
+
+  // Attempting to configure drive root or Windows directory
+  const rejected = normalizeAllowedRoots('C:\\,C:\\Windows,C:\\Program Files,C:\\ProgramData\\Microsoft');
+  // Since all were prohibited, returns empty array (isExplicit = true)
+  assert.deepEqual(rejected, []);
+});
+
+test('unauthorized users are rejected when calling /folders', () => {
+  const auth = new TelegramAuth({ allowedUserId: '100', allowedChatId: '100' });
+
+  // From unauthorized sender
+  const unauthorizedUpdate = {
+    message: {
+      from: { id: 999 },
+      chat: { id: 100 },
+      text: '/folders',
+    },
+  };
+  const authRes = auth.authorizeUpdate(unauthorizedUpdate);
+  assert.equal(authRes.authorized, false);
+  assert.match(authRes.reason, /unauthorized user/i);
+});
+
+test('correct command routing for /folders and /folders@BotName', () => {
+  const p1 = parseCommand('/folders');
+  assert.equal(p1.command, '/folders');
+  assert.deepEqual(p1.tokens, []);
+
+  const p2 = parseCommand('/folders@BigfootBot');
+  assert.equal(p2.command, '/folders');
 });
