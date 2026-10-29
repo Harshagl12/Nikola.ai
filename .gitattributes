@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cs text eol=crlf
+*.nsh text eol=crlf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.webp binary
+*.ico binary
+*.woff2 binary
