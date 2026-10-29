@@ -28,6 +28,7 @@ const { LocalRuntime } = require('./local/runtime');
 const { SpeechService } = require('./local/speech');
 const catalog = require('./local/catalog');
 const hardware = require('./local/hardware');
+const { TelegramService } = require('./telegram');
 
 const CURSOR_POLL_MS = 16;
 
@@ -67,6 +68,7 @@ async function start() {
   });
   const runtime = new LocalRuntime({ manager: local, logger, settings });
   const speech = new SpeechService({ logger });
+  const telegram = new TelegramService({ settings, runtime, logger });
 
   const plugins = new PluginRegistry(logger);
   plugins.loadBuiltins();
@@ -207,6 +209,14 @@ async function start() {
     if ('assistantName' in changed || 'wakeWord' in changed) controller.refreshWakeWord();
     if ('toolTray' in changed) syncToolTray();
     if ('keepAiLoaded' in changed) runtime.applyKeepLoaded();
+    if ('telegramBotToken' in changed || 'telegramAllowedUserId' in changed || 'telegramAllowedChatId' in changed || 'telegramAllowedRoots' in changed || 'telegramEnabled' in changed) {
+      telegram.reloadConfig();
+      if (settings.get('telegramEnabled') || process.env.TELEGRAM_BOT_TOKEN) {
+        telegram.start().catch((err) => logger.error('Telegram start failed', err));
+      } else {
+        telegram.stop().catch(() => {});
+      }
+    }
   });
 
   windows.createEngine();
@@ -265,11 +275,16 @@ async function start() {
   if (process.env.NIKOLA_AI_DEMO === 'snap') require('./demo').snapPages({ windows, logger });
   else controller.refreshWakeWord();
 
+  if (settings.get('telegramEnabled') || process.env.TELEGRAM_BOT_TOKEN) {
+    telegram.start().catch((err) => logger.error('Telegram startup failed', err.message));
+  }
+
   app.on('second-instance', () => windows.openMain('home'));
   app.on('window-all-closed', (e) => e.preventDefault()); // lives in the tray
   app.on('before-quit', () => {
     windows.quitting = true;
     clearInterval(cursorTimer);
+    telegram.stop().catch(() => {});
     agent.stop();
     input.stop();
     runtime.stop();

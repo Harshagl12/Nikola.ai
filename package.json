@@ -21,7 +21,7 @@
     "prestart": "node scripts/build-native.js && node scripts/fetch-speech.js",
     "predist": "node scripts/build-native.js && node scripts/fetch-speech.js",
     "start": "electron .",
-    "test": "node --test test/core.test.js test/agent.test.js test/local.test.js test/plugins.test.js test/speech-stream.test.js test/terminal.test.js",
+    "test": "node --test test/core.test.js test/agent.test.js test/local.test.js test/plugins.test.js test/speech-stream.test.js test/terminal.test.js test/telegram.test.js",
     "dist": "electron-builder --win nsis --x64"
   },
   "dependencies": {

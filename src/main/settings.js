@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { app, safeStorage } = require('electron');
 
-const SECRET_KEYS = ['anthropicKey', 'openaiKey'];
+const SECRET_KEYS = ['anthropicKey', 'openaiKey', 'telegramBotToken'];
 const CHOICES = {
   provider: ['local', 'anthropic', 'openai'],
   ttsProvider: ['kokoro', 'system'],
@@ -48,6 +48,11 @@ const DEFAULTS = {
   onboardedVersion: 0,            // which setup flow was completed (2 = with the on-device model step)
   femaleVoiceDefault: true,       // set once the old male default voice has been cleared
   builtInVoice: true,             // set once moved to Nikola.ai's own voice
+
+  telegramEnabled: false,         // enable Telegram remote access
+  telegramAllowedUserId: '',      // numeric Telegram user ID
+  telegramAllowedChatId: '',      // numeric Telegram chat ID
+  telegramAllowedRoots: '',       // comma-separated allowed directory roots
 };
 
 class Settings {

@@ -1,0 +1,28 @@
+'use strict';
+
+const { TelegramService } = require('./service');
+const { loadConfig, validateConfig, redactSecret } = require('./config');
+const { TelegramAuth } = require('./auth');
+const { TelegramTransport } = require('./transport');
+const { FileService } = require('./files');
+const { ScreenshotService } = require('./screenshot');
+const { CommandRouter, IMPLEMENTED_COMMANDS, parseCommand } = require('./router');
+const { getSystemInfo, formatSystemReport, getStorageInfo, formatStorageReport } = require('./system');
+
+module.exports = {
+  TelegramService,
+  TelegramAuth,
+  TelegramTransport,
+  FileService,
+  ScreenshotService,
+  CommandRouter,
+  IMPLEMENTED_COMMANDS,
+  parseCommand,
+  loadConfig,
+  validateConfig,
+  redactSecret,
+  getSystemInfo,
+  formatSystemReport,
+  getStorageInfo,
+  formatStorageReport,
+};

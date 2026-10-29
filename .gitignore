@@ -8,3 +8,6 @@ vendor/
 src/main/native/*.exe
 src/main/plugins/lib/icons.json
 build-err.txt
+.env
+.env.*
+!.env.example
