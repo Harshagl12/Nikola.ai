@@ -1,0 +1,2501 @@
+{
+  "metadata": {
+    "date": "2026-10-31",
+    "embedding_model": "all-MiniLM-L6-v2 (ONNX)",
+    "embedding_dimension": 384,
+    "rrf_constant_k": 60,
+    "num_corpus_documents": 30,
+    "num_total_queries": 35,
+    "num_evaluated_queries_with_ground_truth": 25,
+    "num_unanswerable_queries": 10
+  },
+  "summary": {
+    "bm25": {
+      "hit_rate_at_3": 1.0,
+      "hit_rate_at_5": 1.0,
+      "true_recall_at_3": 0.9067,
+      "true_recall_at_5": 0.9667,
+      "precision_at_3": 0.6,
+      "precision_at_5": 0.504,
+      "mrr": 0.96,
+      "ndcg_at_5": 0.9521,
+      "avg_latency_ms": 1.79,
+      "median_latency_ms": 1.94,
+      "p95_latency_ms": 3.1
+    },
+    "semantic": {
+      "hit_rate_at_3": 0.96,
+      "hit_rate_at_5": 0.96,
+      "true_recall_at_3": 0.9133,
+      "true_recall_at_5": 0.96,
+      "precision_at_3": 0.4133,
+      "precision_at_5": 0.272,
+      "mrr": 0.96,
+      "ndcg_at_5": 0.9539,
+      "avg_latency_ms": 5.64,
+      "median_latency_ms": 5.09,
+      "p95_latency_ms": 12.53
+    },
+    "hybrid": {
+      "hit_rate_at_3": 0.96,
+      "hit_rate_at_5": 0.96,
+      "true_recall_at_3": 0.9133,
+      "true_recall_at_5": 0.94,
+      "precision_at_3": 0.4133,
+      "precision_at_5": 0.264,
+      "mrr": 0.9467,
+      "ndcg_at_5": 0.9384,
+      "avg_latency_ms": 7.58,
+      "median_latency_ms": 7.02,
+      "p95_latency_ms": 13.91
+    }
+  },
+  "category_summary": {
+    "keyword": {
+      "bm25": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 0.89
+      },
+      "semantic": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 4.37
+      },
+      "hybrid": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 5.61
+      }
+    },
+    "semantic": {
+      "bm25": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 0.9167,
+        "mrr": 0.9,
+        "avg_latency_ms": 1.72
+      },
+      "semantic": {
+        "hit_rate_at_5": 0.9,
+        "recall_at_5": 0.9,
+        "mrr": 0.9,
+        "avg_latency_ms": 5.32
+      },
+      "hybrid": {
+        "hit_rate_at_5": 0.9,
+        "recall_at_5": 0.85,
+        "mrr": 0.8667,
+        "avg_latency_ms": 6.97
+      }
+    },
+    "multi_doc": {
+      "bm25": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 2.6
+      },
+      "semantic": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 6.89
+      },
+      "hybrid": {
+        "hit_rate_at_5": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "avg_latency_ms": 12.06
+      }
+    },
+    "insufficient": {
+      "bm25": {
+        "hit_rate_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 2.69
+      },
+      "semantic": {
+        "hit_rate_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 8.62
+      },
+      "hybrid": {
+        "hit_rate_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 8.87
+      }
+    },
+    "irrelevant": {
+      "bm25": {
+        "hit_rate_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 2.0
+      },
+      "semantic": {
+        "hit_rate_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 4.57
+      },
+      "hybrid": {
+        "hit_rate_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 6.98
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "KW-01",
+      "category": "keyword",
+      "query": "What encryption algorithm is required for data at rest under the encryption standards?",
+      "expected": {
+        "sec_encryption_standards.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "leg_gdpr_erasure.txt",
+            "db_blob_vector_storage.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.94
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "net_dns_over_https.txt",
+            "bigfoot_auto_vault.txt",
+            "net_grpc_protobuf.txt",
+            "sec_oauth_pkce.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.59
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "leg_gdpr_erasure.txt",
+            "bigfoot_auto_vault.txt",
+            "net_dns_over_https.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 6.38
+        }
+      }
+    },
+    {
+      "id": "KW-02",
+      "category": "keyword",
+      "query": "RFC 7636 Proof Key for Code Exchange PKCE code challenge",
+      "expected": {
+        "sec_oauth_pkce.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "sec_oauth_pkce.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.63
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_oauth_pkce.txt",
+            "sec_encryption_standards.txt",
+            "ops_tls_cert_renewal.txt",
+            "sec_soc2_compliance.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 3.82
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "sec_oauth_pkce.txt",
+            "sec_encryption_standards.txt",
+            "ops_tls_cert_renewal.txt",
+            "sec_soc2_compliance.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.47
+        }
+      }
+    },
+    {
+      "id": "KW-03",
+      "category": "keyword",
+      "query": "PRAGMA journal_mode = WAL PRAGMA synchronous = NORMAL",
+      "expected": {
+        "db_sqlite_wal_mode.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_sqlite_wal_mode.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.59
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_sqlite_wal_mode.txt",
+            "ops_k8s_crashloop.txt",
+            "bigfoot_ipc_security.txt",
+            "net_websocket_heartbeats.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.49
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_sqlite_wal_mode.txt",
+            "ops_k8s_crashloop.txt",
+            "bigfoot_ipc_security.txt",
+            "net_websocket_heartbeats.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.3
+        }
+      }
+    },
+    {
+      "id": "KW-04",
+      "category": "keyword",
+      "query": "What is the RRF smoothing constant k value in Bigfoot fusion?",
+      "expected": {
+        "bigfoot_rrf_fusion.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_rrf_fusion.txt",
+            "db_fts5_bm25_ranking.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_auto_vault.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.55
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_citation_validation.txt",
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_token_budget.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.45
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_citation_validation.txt",
+            "bigfoot_auto_vault.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 7.12
+        }
+      }
+    },
+    {
+      "id": "KW-05",
+      "category": "keyword",
+      "query": "Q4_K_M quantization mmproj weights precision",
+      "expected": {
+        "ml_quantization_formats.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.67
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "ml_quantization_formats.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt",
+            "ml_onnx_runtime_providers.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.43
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "ml_quantization_formats.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt",
+            "ml_onnx_runtime_providers.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.75
+        }
+      }
+    },
+    {
+      "id": "KW-06",
+      "category": "keyword",
+      "query": "CrashLoopBackOff kubectl logs --previous OOMKilled",
+      "expected": {
+        "ops_k8s_crashloop.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ops_k8s_crashloop.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.62
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "ops_k8s_crashloop.txt",
+            "ops_linux_oom_killer.txt",
+            "ops_incident_severity.txt",
+            "bigfoot_token_budget.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.46
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "ops_k8s_crashloop.txt",
+            "ops_linux_oom_killer.txt",
+            "ops_incident_severity.txt",
+            "bigfoot_token_budget.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.9
+        }
+      }
+    },
+    {
+      "id": "KW-07",
+      "category": "keyword",
+      "query": "Article 17 GDPR 30 calendar days right to erasure",
+      "expected": {
+        "leg_gdpr_erasure.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "leg_gdpr_erasure.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.57
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt",
+            "leg_sla_commitments.txt",
+            "sec_encryption_standards.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 3.9
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt",
+            "leg_sla_commitments.txt",
+            "sec_encryption_standards.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.26
+        }
+      }
+    },
+    {
+      "id": "KW-08",
+      "category": "keyword",
+      "query": "99.99% monthly uptime percentage service credit",
+      "expected": {
+        "leg_sla_commitments.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "leg_sla_commitments.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.47
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "leg_sla_commitments.txt",
+            "db_postgres_vacuum.txt",
+            "ops_tls_cert_renewal.txt",
+            "ops_incident_severity.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.59
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "leg_sla_commitments.txt",
+            "db_postgres_vacuum.txt",
+            "ops_tls_cert_renewal.txt",
+            "ops_incident_severity.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.8
+        }
+      }
+    },
+    {
+      "id": "KW-09",
+      "category": "keyword",
+      "query": "runtime.slotHolds prompt cache collisions Nikola instructions",
+      "expected": {
+        "bigfoot_exclusive_generation.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 1,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 0.91
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_exclusive_generation.txt",
+            "ml_kv_cache_tuning.txt",
+            "ops_linux_oom_killer.txt",
+            "db_sqlite_wal_mode.txt",
+            "ml_flash_attention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.4
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_exclusive_generation.txt",
+            "ml_kv_cache_tuning.txt",
+            "ops_linux_oom_killer.txt",
+            "db_sqlite_wal_mode.txt",
+            "ml_flash_attention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.46
+        }
+      }
+    },
+    {
+      "id": "KW-10",
+      "category": "keyword",
+      "query": "oom_score_adj -1000 database daemons Linux kernel",
+      "expected": {
+        "ops_linux_oom_killer.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "db_sqlite_wal_mode.txt",
+            "sec_encryption_standards.txt",
+            "db_postgres_vacuum.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "retrieved_count": 7,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.0
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "ops_k8s_crashloop.txt",
+            "db_postgres_vacuum.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.58
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "sec_encryption_standards.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 6.65
+        }
+      }
+    },
+    {
+      "id": "SEM-01",
+      "category": "semantic",
+      "query": "How can we prevent lower-end computers from running out of physical RAM when processing long chat context?",
+      "expected": {
+        "ml_kv_cache_tuning.txt": 2,
+        "bigfoot_token_budget.txt": 1
+      },
+      "expected_count": 2,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6590018048024133,
+          "latency_ms": 1.42
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "ml_kv_cache_tuning.txt",
+            "ops_linux_oom_killer.txt",
+            "ml_flash_attention.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.944847956559586,
+          "latency_ms": 5.36
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_exclusive_generation.txt",
+            "ml_flash_attention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6590018048024133,
+          "latency_ms": 6.59
+        }
+      }
+    },
+    {
+      "id": "SEM-02",
+      "category": "semantic",
+      "query": "What strategy allows concurrent database reads while updates are occurring without locking users out?",
+      "expected": {
+        "db_sqlite_wal_mode.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_auto_vault.txt",
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.19
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_exclusive_generation.txt",
+            "leg_gdpr_erasure.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.38
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_exclusive_generation.txt",
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.91
+        }
+      }
+    },
+    {
+      "id": "SEM-03",
+      "category": "semantic",
+      "query": "How does the system ensure that untrusted user instructions cannot masquerade as application system instructions in the model prompt?",
+      "expected": {
+        "bigfoot_token_budget.txt": 1,
+        "bigfoot_citation_validation.txt": 1,
+        "bigfoot_ipc_security.txt": 1
+      },
+      "expected_count": 3,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_citation_validation.txt",
+            "net_dns_over_https.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.5307212739772434,
+          "latency_ms": 2.02
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_soc2_compliance.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_auto_vault.txt",
+            "sec_rbac_matrix.txt",
+            "ml_onnx_runtime_providers.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 5.32
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_exclusive_generation.txt",
+            "sec_soc2_compliance.txt",
+            "sec_rbac_matrix.txt",
+            "bigfoot_auto_vault.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.16666666666666666,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 7.65
+        }
+      }
+    },
+    {
+      "id": "SEM-04",
+      "category": "semantic",
+      "query": "What techniques prevent web connections from experiencing packet delay across unrelated data streams when network drops happen?",
+      "expected": {
+        "net_http2_vs_http3.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "net_http2_vs_http3.txt",
+            "net_websocket_heartbeats.txt",
+            "ops_linux_oom_killer.txt",
+            "leg_sla_commitments.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.96
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "net_http2_vs_http3.txt",
+            "net_websocket_heartbeats.txt",
+            "net_grpc_protobuf.txt",
+            "net_dns_over_https.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.66
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "net_http2_vs_http3.txt",
+            "net_websocket_heartbeats.txt",
+            "net_dns_over_https.txt",
+            "leg_sla_commitments.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 6.44
+        }
+      }
+    },
+    {
+      "id": "SEM-05",
+      "category": "semantic",
+      "query": "What methods ensure that binary vectors can be searched quickly on desktop hardware without requiring an external database process?",
+      "expected": {
+        "db_blob_vector_storage.txt": 2,
+        "ml_onnx_runtime_providers.txt": 1
+      },
+      "expected_count": 2,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_blob_vector_storage.txt",
+            "bigfoot_exclusive_generation.txt",
+            "ops_linux_oom_killer.txt",
+            "sec_encryption_standards.txt",
+            "net_grpc_protobuf.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8262346571285599,
+          "latency_ms": 1.87
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_blob_vector_storage.txt",
+            "ml_onnx_runtime_providers.txt",
+            "bigfoot_rrf_fusion.txt",
+            "db_fts5_bm25_ranking.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.21
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_blob_vector_storage.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_exclusive_generation.txt",
+            "net_grpc_protobuf.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 0.5,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8262346571285599,
+          "latency_ms": 6.56
+        }
+      }
+    },
+    {
+      "id": "SEM-06",
+      "category": "semantic",
+      "query": "How are dead tuple records and index growth handled on high write volume relational tables?",
+      "expected": {
+        "db_postgres_vacuum.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_postgres_vacuum.txt",
+            "leg_gdpr_erasure.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_fts5_bm25_ranking.txt",
+            "ops_k8s_crashloop.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.72
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_postgres_vacuum.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_blob_vector_storage.txt",
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.09
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_postgres_vacuum.txt",
+            "db_sqlite_wal_mode.txt",
+            "leg_gdpr_erasure.txt",
+            "db_fts5_bm25_ranking.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 6.81
+        }
+      }
+    },
+    {
+      "id": "SEM-07",
+      "category": "semantic",
+      "query": "How does the desktop client prevent users from dragging malicious script files out of the encrypted vault?",
+      "expected": {
+        "bigfoot_auto_vault.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_auto_vault.txt",
+            "net_dns_over_https.txt",
+            "ops_linux_oom_killer.txt",
+            "bigfoot_token_budget.txt",
+            "net_websocket_heartbeats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.52
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_auto_vault.txt",
+            "sec_encryption_standards.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_ipc_security.txt",
+            "net_dns_over_https.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 6.48
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_auto_vault.txt",
+            "net_dns_over_https.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_ipc_security.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 8.2
+        }
+      }
+    },
+    {
+      "id": "SEM-08",
+      "category": "semantic",
+      "query": "What happens when the language model creates source tags that were not in the provided reference excerpts?",
+      "expected": {
+        "bigfoot_citation_validation.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_citation_validation.txt",
+            "ml_quantization_formats.txt",
+            "ops_linux_oom_killer.txt",
+            "leg_ip_attribution.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.63
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_citation_validation.txt",
+            "leg_ip_attribution.txt",
+            "ml_quantization_formats.txt",
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.55
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_citation_validation.txt",
+            "ml_quantization_formats.txt",
+            "leg_ip_attribution.txt",
+            "ops_linux_oom_killer.txt",
+            "db_fts5_bm25_ranking.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 7.02
+        }
+      }
+    },
+    {
+      "id": "SEM-09",
+      "category": "semantic",
+      "query": "Why is multi-head attention slow on long document passages and how is the memory traffic reduced?",
+      "expected": {
+        "ml_flash_attention.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ml_flash_attention.txt",
+            "bigfoot_token_budget.txt",
+            "ml_kv_cache_tuning.txt",
+            "db_fts5_bm25_ranking.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 2.07
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "ml_flash_attention.txt",
+            "ml_kv_cache_tuning.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "db_fts5_bm25_ranking.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.2
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "ml_flash_attention.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt",
+            "db_fts5_bm25_ranking.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 7.34
+        }
+      }
+    },
+    {
+      "id": "SEM-10",
+      "category": "semantic",
+      "query": "What legal responsibilities arise when shipping open-source code inside commercial or proprietary desktop software?",
+      "expected": {
+        "leg_ip_attribution.txt": 2
+      },
+      "expected_count": 1,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "leg_ip_attribution.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_auto_vault.txt",
+            "bigfoot_exclusive_generation.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 1.82
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "leg_ip_attribution.txt",
+            "sec_oauth_pkce.txt",
+            "leg_sla_commitments.txt",
+            "net_dns_over_https.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.97
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "leg_ip_attribution.txt",
+            "sec_oauth_pkce.txt",
+            "net_dns_over_https.txt",
+            "bigfoot_auto_vault.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 7.23
+        }
+      }
+    },
+    {
+      "id": "MULTI-01",
+      "category": "multi_doc",
+      "query": "What encryption standards and algorithms are used to protect customer data in storage and in Auto Vault?",
+      "expected": {
+        "sec_encryption_standards.txt": 2,
+        "bigfoot_auto_vault.txt": 2
+      },
+      "expected_count": 2,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "bigfoot_auto_vault.txt",
+            "db_postgres_vacuum.txt",
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 2.27
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "bigfoot_auto_vault.txt",
+            "db_postgres_vacuum.txt",
+            "leg_gdpr_erasure.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 4.71
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "bigfoot_auto_vault.txt",
+            "db_postgres_vacuum.txt",
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 7.97
+        }
+      }
+    },
+    {
+      "id": "MULTI-02",
+      "category": "multi_doc",
+      "query": "How do SQLite full-text search BM25 scores and ONNX semantic similarity vectors combine during search?",
+      "expected": {
+        "db_fts5_bm25_ranking.txt": 2,
+        "db_blob_vector_storage.txt": 2,
+        "bigfoot_rrf_fusion.txt": 2
+      },
+      "expected_count": 3,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_onnx_runtime_providers.txt",
+            "db_blob_vector_storage.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9674679834891694,
+          "latency_ms": 1.99
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "db_blob_vector_storage.txt",
+            "db_sqlite_wal_mode.txt",
+            "ml_onnx_runtime_providers.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 5.22
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "db_blob_vector_storage.txt",
+            "ml_onnx_runtime_providers.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 7.97
+        }
+      }
+    },
+    {
+      "id": "MULTI-03",
+      "category": "multi_doc",
+      "query": "How do memory limits affect both the local LLM context window and Linux process termination?",
+      "expected": {
+        "ml_kv_cache_tuning.txt": 2,
+        "ops_linux_oom_killer.txt": 2,
+        "bigfoot_token_budget.txt": 1
+      },
+      "expected_count": 3,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_ipc_security.txt",
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9790187994940358,
+          "latency_ms": 1.94
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_token_budget.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9871451602176229,
+          "latency_ms": 5.59
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9871451602176229,
+          "latency_ms": 10.44
+        }
+      }
+    },
+    {
+      "id": "MULTI-04",
+      "category": "multi_doc",
+      "query": "What are the maximum token allocations for document evidence and total context size in Qwen3-VL?",
+      "expected": {
+        "bigfoot_token_budget.txt": 2,
+        "ml_kv_cache_tuning.txt": 1
+      },
+      "expected_count": 2,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_token_budget.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_ipc_security.txt",
+            "ml_quantization_formats.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.5,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9327783893101107,
+          "latency_ms": 2.29
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_token_budget.txt",
+            "ml_kv_cache_tuning.txt",
+            "ml_quantization_formats.txt",
+            "ml_flash_attention.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 6.2
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_token_budget.txt",
+            "ml_kv_cache_tuning.txt",
+            "ml_quantization_formats.txt",
+            "ml_flash_attention.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "latency_ms": 19.57
+        }
+      }
+    },
+    {
+      "id": "MULTI-05",
+      "category": "multi_doc",
+      "query": "What compliance guidelines govern incident response timeframes and user deletion requests?",
+      "expected": {
+        "ops_incident_severity.txt": 2,
+        "leg_gdpr_erasure.txt": 2,
+        "sec_soc2_compliance.txt": 1
+      },
+      "expected_count": 3,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "leg_gdpr_erasure.txt",
+            "sec_rbac_matrix.txt",
+            "ops_incident_severity.txt",
+            "net_websocket_heartbeats.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "retrieved_count": 6,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9061827879747687,
+          "latency_ms": 4.53
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt",
+            "ops_incident_severity.txt",
+            "sec_soc2_compliance.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9143091486983557,
+          "latency_ms": 12.73
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "leg_gdpr_erasure.txt",
+            "ops_incident_severity.txt",
+            "sec_rbac_matrix.txt",
+            "sec_soc2_compliance.txt",
+            "net_websocket_heartbeats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_3": 0.6666666666666666,
+          "recall_at_5": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9871451602176229,
+          "latency_ms": 14.36
+        }
+      }
+    },
+    {
+      "id": "INSUF-01",
+      "category": "insufficient",
+      "query": "What is the corporate reimbursement policy for employees charging home electric vehicles?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "leg_log_retention.txt",
+            "sec_encryption_standards.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.49
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "leg_sla_commitments.txt",
+            "sec_rbac_matrix.txt",
+            "sec_encryption_standards.txt",
+            "leg_ip_attribution.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 12.85
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "leg_log_retention.txt",
+            "leg_ip_attribution.txt",
+            "sec_soc2_compliance.txt",
+            "leg_sla_commitments.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 13.72
+        }
+      }
+    },
+    {
+      "id": "INSUF-02",
+      "category": "insufficient",
+      "query": "What are the specific temperature settings for the server room air conditioning units in building 4?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "leg_ip_attribution.txt",
+            "db_postgres_vacuum.txt",
+            "db_blob_vector_storage.txt",
+            "ml_quantization_formats.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.07
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_encryption_standards.txt",
+            "db_postgres_vacuum.txt",
+            "sec_soc2_compliance.txt",
+            "ops_linux_oom_killer.txt",
+            "leg_sla_commitments.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 5.94
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_postgres_vacuum.txt",
+            "sec_encryption_standards.txt",
+            "ml_quantization_formats.txt",
+            "sec_soc2_compliance.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 7.55
+        }
+      }
+    },
+    {
+      "id": "INSUF-03",
+      "category": "insufficient",
+      "query": "Which third-party vendor supplies the physical security badges for the London office?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "sec_soc2_compliance.txt",
+            "leg_ip_attribution.txt",
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "leg_log_retention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 4.68
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_oauth_pkce.txt",
+            "sec_encryption_standards.txt",
+            "sec_soc2_compliance.txt",
+            "bigfoot_auto_vault.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 12.44
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "sec_soc2_compliance.txt",
+            "sec_encryption_standards.txt",
+            "leg_ip_attribution.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 8.3
+        }
+      }
+    },
+    {
+      "id": "INSUF-04",
+      "category": "insufficient",
+      "query": "What is the internal recipe and baking instructions for the cafeteria chocolate chip cookies?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "net_grpc_protobuf.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_exclusive_generation.txt",
+            "leg_log_retention.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 1.97
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "sec_oauth_pkce.txt",
+            "net_dns_over_https.txt",
+            "db_sqlite_wal_mode.txt",
+            "sec_rbac_matrix.txt",
+            "net_websocket_heartbeats.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 6.61
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "net_grpc_protobuf.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_exclusive_generation.txt",
+            "db_sqlite_wal_mode.txt",
+            "sec_oauth_pkce.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 7.23
+        }
+      }
+    },
+    {
+      "id": "INSUF-05",
+      "category": "insufficient",
+      "query": "How many shares of common stock were issued during the Series B funding round in 2021?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ops_tls_cert_renewal.txt",
+            "leg_log_retention.txt",
+            "db_blob_vector_storage.txt",
+            "ops_linux_oom_killer.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.26
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_blob_vector_storage.txt",
+            "leg_log_retention.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_token_budget.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 5.23
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_blob_vector_storage.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt",
+            "bigfoot_token_budget.txt",
+            "sec_rbac_matrix.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 7.57
+        }
+      }
+    },
+    {
+      "id": "IRR-01",
+      "category": "irrelevant",
+      "query": "How far is the planet Saturn from the sun in astronomical units?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_postgres_vacuum.txt",
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_citation_validation.txt",
+            "ml_quantization_formats.txt",
+            "net_http2_vs_http3.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.05
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_rrf_fusion.txt",
+            "leg_sla_commitments.txt",
+            "ml_onnx_runtime_providers.txt",
+            "leg_ip_attribution.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 5.11
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_ipc_security.txt",
+            "bigfoot_token_budget.txt",
+            "leg_sla_commitments.txt",
+            "db_fts5_bm25_ranking.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 6.47
+        }
+      }
+    },
+    {
+      "id": "IRR-02",
+      "category": "irrelevant",
+      "query": "Who won the FIFA World Cup final in 1998 and what was the score?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_citation_validation.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ops_linux_oom_killer.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.08
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "bigfoot_rrf_fusion.txt",
+            "ops_linux_oom_killer.txt",
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_citation_validation.txt",
+            "net_dns_over_https.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 5.09
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_citation_validation.txt",
+            "ops_linux_oom_killer.txt",
+            "leg_gdpr_erasure.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 7.27
+        }
+      }
+    },
+    {
+      "id": "IRR-03",
+      "category": "irrelevant",
+      "query": "What are the primary differences between photosynthesis in C3 and C4 plants?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_ipc_security.txt",
+            "net_dns_over_https.txt",
+            "leg_log_retention.txt",
+            "ops_linux_oom_killer.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 1.85
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "net_http2_vs_http3.txt",
+            "net_grpc_protobuf.txt",
+            "db_sqlite_wal_mode.txt",
+            "bigfoot_ipc_security.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 4.06
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "bigfoot_ipc_security.txt",
+            "ops_linux_oom_killer.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_quantization_formats.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 6.73
+        }
+      }
+    },
+    {
+      "id": "IRR-04",
+      "category": "irrelevant",
+      "query": "Explain the chord progression in Miles Davis So What modal jazz",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "bigfoot_citation_validation.txt",
+            "sec_soc2_compliance.txt",
+            "db_fts5_bm25_ranking.txt",
+            "leg_ip_attribution.txt",
+            "ml_flash_attention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.02
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "db_postgres_vacuum.txt",
+            "leg_sla_commitments.txt",
+            "bigfoot_citation_validation.txt",
+            "ml_flash_attention.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 4.56
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_citation_validation.txt",
+            "sec_soc2_compliance.txt",
+            "ml_flash_attention.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 7.58
+        }
+      }
+    },
+    {
+      "id": "IRR-05",
+      "category": "irrelevant",
+      "query": "What is the capital city of Madagascar and what languages are spoken there?",
+      "expected": {},
+      "expected_count": 0,
+      "modes": {
+        "bm25": {
+          "retrieved_top_5": [
+            "ops_linux_oom_killer.txt",
+            "leg_log_retention.txt",
+            "leg_gdpr_erasure.txt",
+            "ops_tls_cert_renewal.txt",
+            "sec_oauth_pkce.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 2.01
+        },
+        "semantic": {
+          "retrieved_top_5": [
+            "net_dns_over_https.txt",
+            "bigfoot_token_budget.txt",
+            "ml_flash_attention.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 4.05
+        },
+        "hybrid": {
+          "retrieved_top_5": [
+            "sec_oauth_pkce.txt",
+            "bigfoot_token_budget.txt",
+            "net_dns_over_https.txt",
+            "ops_linux_oom_killer.txt",
+            "net_http2_vs_http3.txt"
+          ],
+          "retrieved_count": 10,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_5": 0.0,
+          "latency_ms": 6.86
+        }
+      }
+    }
+  ]
+}

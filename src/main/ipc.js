@@ -3,10 +3,12 @@
 
 const { app, ipcMain, shell, systemPreferences, screen, BrowserWindow, net, dialog } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const llm = require('./llm');
 const { VOICES } = require('./kokoro');
 const hardware = require('./local/hardware');
 const catalog = require('./local/catalog');
+const ragReadiness = require('./rag/readiness');
 
 const LINKS = {
   anthropic: 'https://platform.claude.com/settings/keys',
@@ -24,7 +26,7 @@ function microphoneStatus() {
   }
 }
 
-function registerIpc({ controller, windows, settings, agent, audio, activity, plugins, pluginManager, logger, costs, local, runtime, terminals }) {
+function registerIpc({ controller, windows, settings, agent, audio, activity, plugins, pluginManager, logger, costs, local, runtime, terminals, vault, ragBridge, ragOrchestrator, ragDocumentService }) {
   const handle = (channel, fn) => ipcMain.handle(channel, (event, ...args) => fn(...args, event));
 
   // settings
@@ -70,6 +72,52 @@ function registerIpc({ controller, windows, settings, agent, audio, activity, pl
   handle('local:pause', () => local.pause());
   handle('local:resume', () => local.resume());
   handle('local:cancel', () => local.cancel());
+
+  // hybrid RAG operations
+  handle('rag:readiness', () => ragReadiness.getRAGReadiness({ runtime, local, bridge: ragBridge }));
+  handle('rag:ask', async (query, options) => {
+    if (!ragOrchestrator) {
+      return { ok: false, error: 'RAG orchestrator is unavailable.', can_answer: false, answer: null, citations: [], sources: [] };
+    }
+    return ragOrchestrator.ask(query, options);
+  });
+  handle('rag:document-import', async (params, event) => {
+    if (!ragDocumentService) {
+      return { ok: false, error: 'RAG document service is unavailable.' };
+    }
+    return ragDocumentService.importDocument({ ...(params || {}), sender: event && event.sender });
+  });
+  handle('rag:document-index', async (params, event) => {
+    if (!ragDocumentService) {
+      return { ok: false, error: 'RAG document service is unavailable.' };
+    }
+    return ragDocumentService.importDocument({ ...(params || {}), sender: event && event.sender });
+  });
+  handle('rag:document-list', async () => {
+    if (!ragDocumentService) {
+      return { ok: false, error: 'RAG document service is unavailable.', documents: [], count: 0 };
+    }
+    return ragDocumentService.listDocuments();
+  });
+  handle('rag:documents-list', async () => {
+    if (!ragDocumentService) {
+      return { ok: false, error: 'RAG document service is unavailable.', documents: [], count: 0 };
+    }
+    return ragDocumentService.listDocuments();
+  });
+  handle('rag:document-delete', async (documentId) => {
+    if (!ragDocumentService) {
+      return { ok: false, error: 'RAG document service is unavailable.', deleted: false };
+    }
+    const id = typeof documentId === 'object' && documentId ? documentId.documentId || documentId.id : documentId;
+    return ragDocumentService.deleteDocument(id);
+  });
+  handle('rag:search', async (query, options) => {
+    if (!ragDocumentService) {
+      return { ok: false, error: 'RAG document service is unavailable.', results: [], count: 0 };
+    }
+    return ragDocumentService.search(query, options);
+  });
 
   // tool tray and math
   handle('toolbar:pick', (tool) => { controller.pickTool(tool); return true; });
@@ -155,6 +203,55 @@ function registerIpc({ controller, windows, settings, agent, audio, activity, pl
     else if (win) win.close();
   });
   handle('window:minimize', (event) => { const w = BrowserWindow.fromWebContents(event.sender); if (w) w.minimize(); });
+  handle('window:maximize', (event) => {
+    const w = BrowserWindow.fromWebContents(event.sender);
+    if (!w) return false;
+    if (w.isMaximized()) {
+      w.unmaximize();
+    } else {
+      w.maximize();
+    }
+    return w.isMaximized();
+  });
+  handle('window:is-maximized', (event) => {
+    const w = BrowserWindow.fromWebContents(event.sender);
+    return w ? w.isMaximized() : false;
+  });
+  handle('window:snap', (event, side) => {
+    const w = BrowserWindow.fromWebContents(event.sender);
+    if (!w) return false;
+    if (side === 'maximize') {
+      if (!w.isMaximized()) w.maximize();
+      return true;
+    }
+    if (side === 'restore') {
+      if (w.isMaximized()) w.unmaximize();
+      return true;
+    }
+    if (w.isMaximized()) {
+      w.unmaximize();
+    }
+    const currentBounds = w.getBounds();
+    const display = screen.getDisplayMatching(currentBounds);
+    const wa = display.workArea;
+    if (side === 'left') {
+      w.setBounds({
+        x: wa.x,
+        y: wa.y,
+        width: Math.floor(wa.width / 2),
+        height: wa.height,
+      });
+    } else if (side === 'right') {
+      const halfWidth = Math.floor(wa.width / 2);
+      w.setBounds({
+        x: wa.x + (wa.width - halfWidth),
+        y: wa.y,
+        width: halfWidth,
+        height: wa.height,
+      });
+    }
+    return true;
+  });
   handle('panel:resize', (height) => windows.resizePanel(height));
 
   // Nikola.ai Terminal
@@ -180,7 +277,113 @@ function registerIpc({ controller, windows, settings, agent, audio, activity, pl
   handle('terminal:clear', () => { activity.clear(); return true; });
   handle('terminal:reveal', () => shell.showItemInFolder(logger.activityLog));
 
+  // Auto Vault
+  handle('vault:records-list', (query = {}) => {
+    if (!vault) return [];
+    const sanitized = {
+      category: typeof query.category === 'string' ? query.category.trim() : null,
+      search: typeof query.search === 'string' ? query.search.trim().slice(0, 100) : '',
+      pinnedOnly: Boolean(query.pinnedOnly),
+    };
+    return vault.listRecords(sanitized);
+  });
+  handle('vault:record-get', (id, opts = {}) => {
+    if (!vault || !id) return null;
+    return vault.getRecord(String(id), { revealSensitive: Boolean(opts.revealSensitive) });
+  });
+  handle('vault:record-save', (data) => {
+    if (!vault || !data || typeof data !== 'object') throw new Error('Invalid record payload.');
+    return vault.saveRecord(data);
+  });
+  handle('vault:record-delete', (id) => {
+    if (!vault || !id) return false;
+    return vault.deleteRecord(String(id));
+  });
+  handle('vault:record-pin', (id, pinned) => {
+    if (!vault || !id) return false;
+    return vault.setPinned(String(id), Boolean(pinned));
+  });
+  handle('vault:record-move', (id, category) => {
+    if (!vault || !id || !category) return false;
+    return vault.moveCategory(String(id), String(category));
+  });
+  handle('vault:field-reveal', (recordId, fieldId) => {
+    if (!vault || !recordId || !fieldId) throw new Error('Record and field identifiers are required.');
+    return vault.revealField(String(recordId), String(fieldId));
+  });
+  handle('vault:categories-list', () => {
+    if (!vault) return [];
+    return vault.listCategories();
+  });
+  handle('vault:category-save', (data) => {
+    if (!vault || !data || typeof data !== 'object') throw new Error('Invalid category payload.');
+    return vault.saveCategory(data);
+  });
+  handle('vault:category-delete', (id) => {
+    if (!vault || !id) return false;
+    return vault.deleteCategory(String(id));
+  });
+  handle('vault:attachment-import', (params = {}) => {
+    if (!vault || !params.filePath || typeof params.filePath !== 'string') {
+      throw new Error('Valid file path is required.');
+    }
+    return vault.importAttachment({
+      recordId: params.recordId ? String(params.recordId) : null,
+      filePath: String(params.filePath),
+    });
+  });
+  handle('vault:attachment-delete', (params = {}) => {
+    if (!vault || !params.storedName) return false;
+    return vault.deleteAttachment({
+      recordId: params.recordId ? String(params.recordId) : null,
+      storedName: String(params.storedName),
+    });
+  });
+  handle('vault:attachment-open', async (params = {}) => {
+    if (!vault || !params.storedName) return false;
+    return vault.openAttachment({ storedName: String(params.storedName) });
+  });
+  handle('vault:clipboard-copy-field', (recordId, fieldId) => {
+    if (!vault || !recordId || !fieldId) return { ok: false };
+    return vault.copyField(String(recordId), String(fieldId));
+  });
+  handle('vault:clipboard-copy-record', (recordId, opts = {}) => {
+    if (!vault || !recordId) return { ok: false };
+    return vault.copyRecord(String(recordId), { includeSensitive: Boolean(opts.includeSensitive) });
+  });
+  handle('vault:clipboard-copy-selected', (recordId, fieldIds, opts = {}) => {
+    if (!vault || !recordId || !Array.isArray(fieldIds)) return { ok: false };
+    return vault.copySelectedFields(String(recordId), fieldIds.map(String), { includeSensitive: Boolean(opts.includeSensitive) });
+  });
+  handle('vault:attachment-drag-out', (event, recordId, attachmentId) => {
+    if (!vault || !recordId || !attachmentId) return false;
+    const fullPath = vault.getAttachmentPath(String(recordId), String(attachmentId));
+    if (!fullPath || !fs.existsSync(fullPath)) return false;
+    const iconPath = path.join(__dirname, '../renderer/assets/icon.png');
+    if (typeof event.sender.startDrag === 'function') {
+      event.sender.startDrag({
+        file: fullPath,
+        icon: iconPath,
+      });
+    }
+    return true;
+  });
+
   // fire-and-forget messages from renderers
+  ipcMain.on('vault:attachment-drag-out', (event, payload = {}) => {
+    if (!vault || !payload) return;
+    const { recordId, attachmentId } = payload;
+    if (!recordId || !attachmentId) return;
+    const fullPath = vault.getAttachmentPath(String(recordId), String(attachmentId));
+    if (!fullPath || !fs.existsSync(fullPath)) return;
+    const iconPath = path.join(__dirname, '../renderer/assets/icon.png');
+    if (typeof event.sender.startDrag === 'function') {
+      event.sender.startDrag({
+        file: fullPath,
+        icon: iconPath,
+      });
+    }
+  });
   ipcMain.on('overlay:region', (event, rect) => controller.onRegionSelected(windows.displayIdOf(event.sender), rect));
   ipcMain.on('overlay:region-ask', (_e, text) => controller.askAboutRegion(typeof text === 'string' ? text.trim().slice(0, 4000) : ''));
   ipcMain.on('overlay:ready', (event) => {

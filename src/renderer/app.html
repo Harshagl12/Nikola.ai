@@ -8,16 +8,20 @@
   <link rel="stylesheet" href="settings.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="local-ai.css">
+  <link rel="stylesheet" href="vault.css">
+  <link rel="stylesheet" href="rag.css">
   <title>Nikola.ai</title>
 </head>
 <body>
   <div class="window">
     <aside class="sidebar">
-      <div class="titlebar"><div class="traffic"><button class="close" aria-label="Close"></button><button class="min" aria-label="Minimize"></button></div></div>
+      <div class="titlebar"><div class="traffic"><button class="close" aria-label="Close"></button><button class="min" aria-label="Minimize"></button><button class="max" aria-label="Maximize or snap window"></button></div></div>
       <nav id="nav">
         <button data-section="home"><span class="row-icon brand"><img src="assets/tray@2x.png" width="18" height="18" alt=""></span><span>Home</span></button>
         <div class="nav-sep">Settings</div>
         <button data-section="assistant"><span class="row-icon" style="background:#3380ff"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.5c.7-2.4 2.7-3.7 5-3.7s4.3 1.3 5 3.7"/></svg></span><span id="nav-name">Assistant</span></button>
+        <button data-section="vault"><span class="row-icon" style="background:#10b981"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="11" height="8" rx="1.5"/><path d="M5 6V4a3 3 0 0 1 6 0v2"/><circle cx="8" cy="10" r="1"/></svg></span><span>Auto Vault</span></button>
+        <button data-section="rag"><span class="row-icon" style="background:#0891b2"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h7.5L13.5 5.5V13.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M10 2.5v3.5h3.5"/><path d="M5 8h6M5 10.5h4"/></svg></span><span>Knowledge Base</span></button>
         <button data-section="account"><span class="row-icon" style="background:linear-gradient(135deg,#d97757,#8f46eb 55%,#2563eb)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5z"/><path d="M19 15.5c.2 1.8 1.1 2.7 2.9 2.9-1.8.2-2.7 1.1-2.9 2.9-.2-1.8-1.1-2.7-2.9-2.9 1.8-.2 2.7-1.1 2.9-2.9z" opacity=".85"/></svg></span><span>Models</span></button>
         <button data-section="voice"><span class="row-icon" style="background:#8f46eb"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M3 6.5v3M5.5 4.5v7M8 2.5v11M10.5 5v6M13 7v2"/></svg></span><span>Voice</span></button>
         <button data-section="general"><span class="row-icon" style="background:#6b736f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span>General</span></button>
@@ -130,6 +134,193 @@
           </div>
         </section>
 
+        <!-- Auto Vault -->
+        <section data-pane="vault" class="vault-pane" hidden>
+          <div class="vault-toolbar">
+            <div class="vault-search-wrap">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <input type="text" class="field" id="vault-search" placeholder="Search Auto Vault…" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="vault-actions">
+              <button class="btn primary small" id="vault-btn-new">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+                New Record
+              </button>
+            </div>
+          </div>
+
+          <div class="vault-categories-bar" id="vault-categories">
+            <button class="vault-cat-chip active" data-category="">All Categories</button>
+            <button class="vault-cat-add" id="vault-btn-add-cat" title="Add custom category">+ Category</button>
+          </div>
+
+          <div class="vault-main-content">
+            <div class="vault-records-col">
+              <div class="vault-filter-tabs">
+                <button class="vault-filter-tab active" data-tab="all" id="vault-tab-all">All</button>
+                <button class="vault-filter-tab" data-tab="pinned" id="vault-tab-pinned">Pinned</button>
+                <button class="vault-filter-tab" data-tab="recent" id="vault-tab-recent">Recent</button>
+              </div>
+              <div class="vault-records-list" id="vault-records-list">
+              </div>
+            </div>
+
+            <div class="vault-details-col" id="vault-details-col">
+            </div>
+          </div>
+        </section>
+
+        <!-- Hybrid RAG Knowledge Base -->
+        <section data-pane="rag" class="rag-pane" hidden>
+          <div class="rag-header">
+            <div class="rag-tabs">
+              <button class="rag-tab-btn active" data-tab="ask" id="rag-tab-ask">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 13.5l1.8-1H13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 13 2.5H3A1.5 1.5 0 0 0 1.5 4v9.5z"/></svg>
+                <span>Ask</span>
+              </button>
+              <button class="rag-tab-btn" data-tab="docs" id="rag-tab-docs">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 2h6.5L13 5.5V14H3V2z"/><path d="M9 2v4h4"/></svg>
+                <span>Documents</span>
+              </button>
+              <button class="rag-tab-btn" data-tab="search" id="rag-tab-search">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+                <span>Search</span>
+              </button>
+              <button class="rag-tab-btn" data-tab="readiness" id="rag-tab-readiness">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+                <span>Readiness</span>
+              </button>
+            </div>
+            <div class="rag-header-status">
+              <span class="status busy" id="rag-header-status-pill"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+          </div>
+
+          <!-- Ask Panel -->
+          <div class="rag-tab-panel" data-panel="ask">
+            <div class="rag-ask-container">
+              <div class="rag-ask-box">
+                <textarea class="rag-ask-textarea" id="rag-ask-textarea" placeholder="Ask a question grounded in your indexed documents…" rows="3"></textarea>
+                <div class="rag-ask-foot">
+                  <span class="rag-ask-hint">Answers are strictly grounded with verified citations · Enter to send</span>
+                  <button class="rag-btn-cyan" id="rag-btn-ask">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5V3.8M4.2 7.4L8 3.6l3.8 3.8"/></svg>
+                    <span>Ask Documents</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Loading State -->
+              <div class="rag-indexing-banner" id="rag-ask-loading" hidden>
+                <div class="rag-spinner"></div>
+                <span>Retrieving evidence context and generating grounded answer…</span>
+              </div>
+
+              <!-- Result Card -->
+              <div class="rag-answer-card" id="rag-ask-result" hidden>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documents Panel -->
+          <div class="rag-tab-panel" data-panel="docs" hidden>
+            <div class="rag-docs-toolbar">
+              <div class="rag-docs-info">
+                <div class="rag-docs-title">Indexed Knowledge Documents</div>
+                <div class="rag-docs-hint">PDF, TXT, DOCX, Markdown, CSV, JSON (max 50 MB)</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="rag-doc-badge" id="rag-doc-count">0 documents</span>
+                <button class="rag-btn-cyan" id="rag-btn-import">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+                  <span>Import Document</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Indexing in progress banner -->
+            <div class="rag-indexing-banner" id="rag-indexing-banner" hidden>
+              <div class="rag-spinner"></div>
+              <span>Indexing document… Parsing text chunks, generating ONNX embeddings, and updating FTS index.</span>
+            </div>
+
+            <!-- Documents List Container -->
+            <div class="rag-doc-list" id="rag-doc-list">
+            </div>
+          </div>
+
+          <!-- Search Panel -->
+          <div class="rag-tab-panel" data-panel="search" hidden>
+            <div class="rag-search-box">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <input type="text" class="rag-search-input" id="rag-search-input" placeholder="Search knowledge base with Hybrid RAG (BM25 + Dense Semantic)…" autocomplete="off" spellcheck="false">
+              <select class="rag-search-limit" id="rag-search-limit" title="Result Limit">
+                <option value="5">5 results</option>
+                <option value="10" selected>10 results</option>
+                <option value="20">20 results</option>
+              </select>
+              <button class="btn plain small" id="rag-btn-search-clear" title="Clear">Clear</button>
+              <button class="rag-btn-cyan" id="rag-btn-search">Search</button>
+            </div>
+
+            <div class="rag-search-results" id="rag-search-results">
+            </div>
+          </div>
+
+          <!-- Readiness Panel -->
+          <div class="rag-tab-panel" data-panel="readiness" hidden>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div class="section-label" style="margin:0;">Hybrid RAG Subsystems</div>
+              <button class="btn secondary small" id="rag-btn-diag-refresh">Refresh Diagnostics</button>
+            </div>
+            <div class="group">
+              <div class="row">
+                <div class="label">SQLite FTS5 / BM25<div class="hint" id="rag-diag-fts5-hint">Keyword search & inverted index</div></div>
+                <span class="status busy" id="rag-diag-fts5"><span class="dot"></span><span class="text">Checking…</span></span>
+              </div>
+              <div class="row">
+                <div class="label">Embedding Model<div class="hint" id="rag-diag-emb-hint">all-MiniLM-L6-v2 (384d float32 ONNX)</div></div>
+                <span class="status busy" id="rag-diag-emb"><span class="dot"></span><span class="text">Checking…</span></span>
+              </div>
+              <div class="row">
+                <div class="label">Semantic Retrieval<div class="hint" id="rag-diag-sem-hint">Cosine vector similarity search</div></div>
+                <span class="status busy" id="rag-diag-sem"><span class="dot"></span><span class="text">Checking…</span></span>
+              </div>
+              <div class="row">
+                <div class="label">Reciprocal Rank Fusion<div class="hint" id="rag-diag-rrf-hint">Hybrid rank merging (k=60)</div></div>
+                <span class="status busy" id="rag-diag-rrf"><span class="dot"></span><span class="text">Checking…</span></span>
+              </div>
+              <div class="row">
+                <div class="label">Qwen3 Generation<div class="hint" id="rag-diag-qwen-hint">Local Qwen3 runtime integration</div></div>
+                <span class="status busy" id="rag-diag-qwen"><span class="dot"></span><span class="text">Checking…</span></span>
+              </div>
+              <div class="row" style="background:rgba(255,255,255,0.02);">
+                <div class="label"><span style="font-weight:600;">Overall System Status</span><div class="hint" id="rag-diag-overall-hint">Evaluating live readiness…</div></div>
+                <span class="status busy" id="rag-diag-overall"><span class="dot"></span><span class="text">Checking…</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Source Inspector Modal -->
+          <div class="rag-inspector-modal" id="rag-inspector-modal" hidden>
+            <div class="rag-inspector-box">
+              <div class="rag-inspector-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="rag-inspector-title" id="rag-modal-cite-id">[Source 1]</span>
+                  <span style="font-weight:500;color:var(--text-1);" id="rag-modal-file-name">Document.pdf</span>
+                  <span class="rag-badge" id="rag-modal-page">Page 1</span>
+                  <span class="rag-badge" id="rag-modal-section">Section</span>
+                </div>
+                <button class="rag-inspector-close" id="rag-modal-close" title="Close" aria-label="Close">
+                  <svg viewBox="0 0 14 14" width="12" height="12"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div style="font-size:11px;color:var(--text-3);">Verified Evidence Excerpt:</div>
+              <div class="rag-inspector-excerpt" id="rag-modal-excerpt"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- Models -->
         <section data-pane="account" hidden>
           <div class="hero">
@@ -143,6 +334,50 @@
               <div class="control"><label class="switch"><input type="checkbox" id="keep-loaded"><span class="track"></span></label></div></div>
           </div>
           <div class="local-foot"><a data-link="qwen">About Qwen3-VL</a></div>
+
+          <div class="section-label">RAG Embedding Model</div>
+          <div class="group">
+            <div class="row">
+              <div class="row-icon" style="background:linear-gradient(135deg,#059669,#10b981)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div>
+              <div class="label">
+                <div class="headline" style="display:flex;align-items:center;gap:8px;">
+                  <span>all-MiniLM-L6-v2</span>
+                  <span class="lai-tag dim" id="rag-emb-tag">Checking…</span>
+                  <span style="font-size:11px;color:var(--text-3);font-weight:normal;">384 dims</span>
+                </div>
+                <div class="hint" id="rag-emb-desc">Embedding model · ONNX Runtime (CPU) · Local semantic retrieval for Hybrid RAG</div>
+              </div>
+              <span class="status busy" id="rag-emb-status"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+          </div>
+
+          <div class="section-label">Hybrid RAG Readiness</div>
+          <div class="group">
+            <div class="row">
+              <div class="label">SQLite FTS5 / BM25<div class="hint" id="rag-st-fts5-hint">Keyword search & inverted index</div></div>
+              <span class="status busy" id="rag-st-fts5"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+            <div class="row">
+              <div class="label">Embedding Model<div class="hint" id="rag-st-emb-hint">all-MiniLM-L6-v2 (384d float32)</div></div>
+              <span class="status busy" id="rag-st-emb"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+            <div class="row">
+              <div class="label">Semantic Retrieval<div class="hint" id="rag-st-sem-hint">Cosine vector similarity search</div></div>
+              <span class="status busy" id="rag-st-sem"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+            <div class="row">
+              <div class="label">Reciprocal Rank Fusion<div class="hint" id="rag-st-rrf-hint">Hybrid score fusion & rank merging (k=60)</div></div>
+              <span class="status busy" id="rag-st-rrf"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+            <div class="row">
+              <div class="label">Qwen3 Generation<div class="hint" id="rag-st-qwen-hint">Grounded context answer generation</div></div>
+              <span class="status busy" id="rag-st-qwen"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+            <div class="row" style="background:rgba(255,255,255,0.02);">
+              <div class="label"><span style="font-weight:600;">Overall Hybrid RAG</span><div class="hint" id="rag-st-overall-hint">Evaluating system readiness…</div></div>
+              <span class="status busy" id="rag-st-overall"><span class="dot"></span><span class="text">Checking…</span></span>
+            </div>
+          </div>
 
           <div class="section-label">Cloud models <span class="optional">Optional</span></div>
           <div class="cloud-note"><span class="warn-icon"></span><span>Cloud models need an internet connection and your own API key. Whenever you’re offline, Nikola.ai uses the model on this PC.</span></div>
@@ -230,5 +465,7 @@
   <script src="../../node_modules/@xterm/addon-web-links/lib/addon-web-links.js"></script>
   <script src="../../node_modules/@xterm/addon-unicode11/lib/addon-unicode11.js"></script>
   <script src="terminal-shells.js"></script>
+  <script src="vault.js"></script>
+  <script src="rag.js"></script>
 </body>
 </html>

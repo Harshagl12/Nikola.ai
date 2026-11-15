@@ -164,8 +164,29 @@ window.UI = (() => {
   function titlebar() {
     const close = document.querySelector('.traffic .close');
     const min = document.querySelector('.traffic .min');
+    const max = document.querySelector('.traffic .max');
     if (close) close.addEventListener('click', () => api.invoke('window:close'));
     if (min) min.addEventListener('click', () => api.invoke('window:minimize'));
+    if (max) {
+      max.addEventListener('click', async () => {
+        const isMax = await api.invoke('window:maximize');
+        document.body.classList.toggle('maximized', Boolean(isMax));
+      });
+    }
+
+    if (api && api.on) {
+      try {
+        api.on('window:maximized-change', (isMax) => {
+          document.body.classList.toggle('maximized', Boolean(isMax));
+        });
+      } catch { /* ignore if not supported in page */ }
+    }
+
+    if (api && api.invoke) {
+      api.invoke('window:is-maximized').then((isMax) => {
+        document.body.classList.toggle('maximized', Boolean(isMax));
+      }).catch(() => {});
+    }
   }
 
   return { segmented, switchControl, keyField, voicePicker, meter, titlebar };

@@ -21,7 +21,7 @@ const SENSITIVE_DIR_NAMES = new Set([
   '.git', '.svn', '.hg', 'node_modules', 'appdata', 'application data',
   'cookies', 'history', 'chrome', 'edge', 'firefox', 'brave', 'bravesoftware',
   'system32', 'syswow64', 'windows', 'program files', 'program files (x86)',
-  'programdata', 'secrets', '.aws', '.ssh', '.gnupg',
+  'programdata', 'secrets', '.aws', '.ssh', '.gnupg', 'vault', 'autovault', 'auto-vault',
 ]);
 
 class FileService {
@@ -410,6 +410,7 @@ class FileService {
 
 module.exports = {
   FileService,
+  SENSITIVE_DIR_NAMES,
   MAX_SEARCH_DEPTH,
   MAX_SEARCH_FILES,
   MAX_SEARCH_RESULTS,

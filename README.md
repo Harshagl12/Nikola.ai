@@ -33,6 +33,9 @@
 - **Draws.** Annotate anything on screen with a pen, highlighter, shapes and arrows. Ask Nikola.ai to neaten, label or add to your drawing, and its edits land in your drawing, where Undo works on them.
 - **Solves math.** Write an equation anywhere on the screen and press Solve. Answers come from an exact solver and a symbolic engine with the working shown step by step, never from the AI guessing.
 - **Writes code.** Real PowerShell, Command Prompt and Git Bash terminals. Nikola.ai writes files, runs builds and tests in its own tab, and starts dev servers you can open with one click.
+- **Searches your knowledge.** Import supported local documents into a private knowledge vault, index them locally, and ask grounded questions with source citations and page or section references.
+- **Remembers safely.** The vault stores durable notes and indexed content locally, with readiness checks, restart persistence, and protections against prompt-injection content in retrieved documents.
+- **Works through Telegram.** Connect an authenticated Telegram bot to send requests, receive responses, and exchange approved files or screenshots without exposing the desktop UI.
 - **Stays private.** With the local model, screenshots and speech never leave your PC. Cloud models (Claude or OpenAI) are optional and use your own key.
 
 ## Screens
@@ -108,13 +111,26 @@ The first time the model runs it reads Nikola.ai's instructions and tool descrip
 - Deleting files always asks and uses the Recycle Bin. Commands ask for approval unless you turn approvals off. System folders can't be written to, and windows that look like password managers or banks need your permission first.
 - Nikola.ai's own windows are hidden from screen capture.
 - Everything it does is listed on the Terminal page and in `%APPDATA%\Nikola.ai\logs\activity.log`.
+- Imported knowledge and vault data remain local by default. Keep API keys, bot tokens, and other credentials in a local `.env` file; `.env` files and private key formats are excluded from version control.
+
+## Knowledge vault and RAG
+
+Nikola.ai includes a local retrieval-augmented generation (RAG) workflow for asking questions about your own documents:
+
+- Add and manage documents from the Vault interface.
+- Parse, chunk, index, and retrieve relevant passages locally.
+- Answer with citations so you can verify the source material.
+- Persist the index across restarts and report readiness or indexing failures explicitly.
+- Treat retrieved document text as untrusted data rather than executable instructions.
+
+The exact document support and model availability depend on the files and optional local AI resources installed on the machine.
 
 ## Building from source
 
 You need Windows 10 or 11 (x64), Node.js 20 or later, Git, and an internet connection for the first build. The native helper is compiled with the C# compiler that comes with Windows, so no Visual Studio is needed.
 
 ```bash
-git clone https://github.com/jhmeel/nikola-ai.git
+git clone https://github.com/Harshagl12/Nikola.ai.git
 cd nikola-ai
 npm install
 npm start          # run from source

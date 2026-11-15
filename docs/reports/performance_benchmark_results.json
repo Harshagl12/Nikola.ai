@@ -1,0 +1,44 @@
+{
+  "cold_embedding_init_ms": 174.91,
+  "warm_embedding_init_ms": 162.23,
+  "warm_single_embed_ms": 3.92,
+  "warm_batch_16_embed_ms": 23.8,
+  "scaling": {
+    "10": {
+      "doc_count": 10,
+      "chunk_count": 20,
+      "indexing_total_ms": 341.24,
+      "indexing_per_doc_ms": 34.12,
+      "bm25_avg_ms": 1.21,
+      "semantic_avg_ms": 4.52,
+      "hybrid_avg_ms": 5.87,
+      "context_prep_avg_ms": 0.87,
+      "db_size_kb": 4.0,
+      "rss_mb": 265.0
+    },
+    "50": {
+      "doc_count": 50,
+      "chunk_count": 100,
+      "indexing_total_ms": 1421.74,
+      "indexing_per_doc_ms": 28.43,
+      "bm25_avg_ms": 1.1,
+      "semantic_avg_ms": 5.76,
+      "hybrid_avg_ms": 7.03,
+      "context_prep_avg_ms": 0.81,
+      "db_size_kb": 444.0,
+      "rss_mb": 266.8
+    },
+    "100": {
+      "doc_count": 100,
+      "chunk_count": 200,
+      "indexing_total_ms": 2579.48,
+      "indexing_per_doc_ms": 25.79,
+      "bm25_avg_ms": 1.49,
+      "semantic_avg_ms": 5.94,
+      "hybrid_avg_ms": 7.26,
+      "context_prep_avg_ms": 0.73,
+      "db_size_kb": 836.0,
+      "rss_mb": 268.1
+    }
+  }
+}

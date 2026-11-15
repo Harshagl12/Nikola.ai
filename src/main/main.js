@@ -29,6 +29,7 @@ const { SpeechService } = require('./local/speech');
 const catalog = require('./local/catalog');
 const hardware = require('./local/hardware');
 const { TelegramService } = require('./telegram');
+const { VaultService } = require('./vault');
 
 const CURSOR_POLL_MS = 16;
 
@@ -69,6 +70,14 @@ async function start() {
   const runtime = new LocalRuntime({ manager: local, logger, settings });
   const speech = new SpeechService({ logger });
   const telegram = new TelegramService({ settings, runtime, logger });
+  const vault = new VaultService({ logger });
+
+  const { RAGBridge } = require('./rag/bridge');
+  const { RAGOrchestrator } = require('./rag/orchestrator');
+  const { RAGDocumentService } = require('./rag/documents');
+  const ragBridge = new RAGBridge({ logger });
+  const ragOrchestrator = new RAGOrchestrator({ bridge: ragBridge, runtime, logger });
+  const ragDocumentService = new RAGDocumentService({ bridge: ragBridge, logger });
 
   const plugins = new PluginRegistry(logger);
   plugins.loadBuiltins();
@@ -142,7 +151,7 @@ async function start() {
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) => cb(permission === 'media' && isEngine(wc)));
   session.defaultSession.setPermissionCheckHandler((wc, permission) => permission === 'media' && isEngine(wc));
 
-  registerIpc({ controller, windows, settings, agent, audio, activity, plugins, pluginManager, logger, costs, local, runtime, terminals });
+  registerIpc({ controller, windows, settings, agent, audio, activity, plugins, pluginManager, logger, costs, local, runtime, terminals, vault, ragBridge, ragOrchestrator, ragDocumentService });
 
   local.on('progress', (snap) => windows.send(windows.main, 'local:progress', snap));
   local.on('installed', (id) => {
@@ -290,6 +299,7 @@ async function start() {
     runtime.stop();
     speech.stop();
     terminals.closeAll();
+    ragBridge.stop().catch(() => {});
   });
 }
 

@@ -8,11 +8,11 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jhmeel/nikola-ai.git"
+    "url": "git+https://github.com/Harshagl12/Nikola.ai.git"
   },
-  "homepage": "https://github.com/jhmeel/nikola-ai#readme",
+  "homepage": "https://github.com/Harshagl12/Nikola.ai#readme",
   "bugs": {
-    "url": "https://github.com/jhmeel/nikola-ai/issues"
+    "url": "https://github.com/Harshagl12/Nikola.ai/issues"
   },
   "private": true,
   "scripts": {
@@ -21,7 +21,7 @@
     "prestart": "node scripts/build-native.js && node scripts/fetch-speech.js",
     "predist": "node scripts/build-native.js && node scripts/fetch-speech.js",
     "start": "electron .",
-    "test": "node --test test/core.test.js test/agent.test.js test/local.test.js test/plugins.test.js test/speech-stream.test.js test/terminal.test.js test/telegram.test.js",
+    "test": "node --test test/core.test.js test/agent.test.js test/local.test.js test/plugins.test.js test/speech-stream.test.js test/terminal.test.js test/telegram.test.js test/vault.test.js test/rag-models.test.js test/rag-bridge.test.js test/rag-orchestrator.test.js test/rag-ipc.test.js test/rag-ui.test.js test/rag-e2e-audit.test.js test/rag-citation-grounding.test.js test/rag-security-injection.test.js test/rag-failure-recovery.test.js test/rag-restart-persistence.test.js",
     "dist": "electron-builder --win nsis --x64"
   },
   "dependencies": {
@@ -50,6 +50,7 @@
     },
     "files": [
       "src/**/*",
+      "backend/**/*",
       "package.json",
       "!src/**/*.cs",
       "!node_modules/onnxruntime-node/bin/napi-v3/{linux,darwin}/**",
@@ -67,9 +68,18 @@
       {
         "from": "vendor/voice",
         "to": "voice"
+      },
+      {
+        "from": "vendor/embeddings",
+        "to": "embeddings"
+      },
+      {
+        "from": "vendor/python",
+        "to": "python"
       }
     ],
     "asarUnpack": [
+      "backend/**",
       "src/main/native/**",
       "src/main/plugins/validate-child.js",
       "node_modules/onnxruntime-node/bin/**",

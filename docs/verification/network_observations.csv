@@ -1,0 +1,5 @@
+Timestamp,Process Name,PID,Protocol,Local Endpoint,Remote Endpoint,Connection State,Expected / Verification Status,Notes
+2026-10-31T18:37:25Z,llama-server.exe,N/A (Dynamic),TCP,127.0.0.1:51234,0.0.0.0:0,LISTENING,VERIFIED LOOPBACK ONLY,Bound strictly to IPv4 loopback (127.0.0.1) with randomized port and per-session bearer key
+2026-10-31T18:37:25Z,python.exe (RAG Bridge),N/A (Subprocess),STDIO,N/A (Pipes),N/A,N/A,VERIFIED ZERO SOCKETS,Python bridge communicates strictly over stdin/stdout JSON-lines; opens zero network sockets
+2026-10-31T18:37:25Z,Electron (Nikola.ai.exe),N/A,TCP,127.0.0.1:dynamic,127.0.0.1:51234,ESTABLISHED,VERIFIED LOCAL LOOPBACK,Internal IPC to local llama-server; no remote cloud endpoints queried for local RAG
+2026-10-31T18:37:25Z,Continuous Network Monitoring,N/A,N/A,N/A,N/A,N/A,NOT VERIFIED by supplied observation log,Continuous 24-hour packet capture/firewall monitoring was not executed; only point-in-time socket snapshots

@@ -1,0 +1,9 @@
+# Bigfoot Hybrid RAG — Python Production Dependencies
+# All libraries are strictly permissively licensed (BSD, MIT, Apache-2.0).
+# Zero AGPL or copyleft dependencies.
+
+pypdf>=5.0.0            # BSD-3-Clause: Pure-Python PDF text extraction
+python-docx>=1.1.0      # MIT: Word document (.docx) parsing
+onnxruntime>=1.16.0     # MIT: Cross-platform ONNX inference for embeddings
+numpy>=1.24.0           # BSD-3-Clause: Vectorized array math and BLAS dot product
+

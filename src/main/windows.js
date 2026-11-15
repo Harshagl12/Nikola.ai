@@ -190,13 +190,37 @@ class WindowManager {
     const { workArea: wa } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
     const width = Math.min(960, wa.width - 40);
     const height = Math.min(680, wa.height - 40);
+    const isWindows = process.platform === 'win32';
     this.main = new BrowserWindow({
-      width, height, minWidth: 560, minHeight: 480, center: true, show: false, frame: false, transparent: true,
-      resizable: true, fullscreenable: false, maximizable: false, backgroundColor: '#00000000', title: 'Nikola.ai',
+      width, height, minWidth: 560, minHeight: 480, center: true, show: false,
+      resizable: true, fullscreenable: false, maximizable: true, title: 'Nikola.ai',
+      ...(isWindows ? {
+        titleBarStyle: 'hidden',
+        titleBarOverlay: {
+          color: '#101211',
+          symbolColor: '#eceeed',
+          height: 44,
+        },
+        backgroundColor: '#101211',
+      } : {
+        frame: false,
+        transparent: true,
+        backgroundColor: '#00000000',
+      }),
       icon: ICON, webPreferences: webPreferences(),
     });
     protect(this.main); // Nikola.ai's own window never appears in the screenshots it sends
     this.mainPage = null;
+    this.main.on('maximize', () => {
+      if (this.main && !this.main.isDestroyed()) {
+        this.main.webContents.send('window:maximized-change', true);
+      }
+    });
+    this.main.on('unmaximize', () => {
+      if (this.main && !this.main.isDestroyed()) {
+        this.main.webContents.send('window:maximized-change', false);
+      }
+    });
     // Closing hides to the tray; Quit (tray menu or Settings) really quits.
     this.main.on('close', (e) => {
       if (this.quitting) return;

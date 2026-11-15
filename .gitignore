@@ -11,3 +11,15 @@ build-err.txt
 .env
 .env.*
 !.env.example
+
+# Local credentials and private key material
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Local runtime data
+.runtime/
+data/

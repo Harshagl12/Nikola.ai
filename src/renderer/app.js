@@ -4,7 +4,7 @@
 (async () => {
   const api = window.buddy;
   const $ = (id) => document.getElementById(id);
-  const TITLES = { home: 'Home', terminal: 'Terminal', assistant: 'Assistant', account: 'Models', voice: 'Voice', general: 'General' };
+  const TITLES = { home: 'Home', terminal: 'Terminal', assistant: 'Assistant', vault: 'Auto Vault', rag: 'Knowledge Base', account: 'Models', voice: 'Voice', general: 'General' };
   const ALIASES = { listening: 'voice' }; // older links to the Listening page
   const update = (patch) => api.invoke('settings:update', patch).then((v) => { s = v; return v; });
 
@@ -20,11 +20,13 @@
     document.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== section; });
     $('section-title').textContent = section === 'assistant' ? s.assistantName : TITLES[section];
     $('pane').scrollTop = 0;
-    // Home and Terminal fill the window and scroll inside; settings pages scroll as a whole.
-    $('pane').classList.toggle('fill', section === 'home' || section === 'terminal');
+    // Home, Terminal, Auto Vault, and Knowledge Base fill the window and scroll inside; settings pages scroll as a whole.
+    $('pane').classList.toggle('fill', section === 'home' || section === 'terminal' || section === 'vault' || section === 'rag');
     document.dispatchEvent(new CustomEvent('section-shown', { detail: section }));
     if (section !== 'voice' && micTesting) toggleMicTest(false);
     if (section === 'voice') refreshMic();
+    if (section === 'vault' && window.VaultUI) window.VaultUI.init();
+    if (section === 'rag' && window.RAGUI) window.RAGUI.init();
     // segmented thumbs need layout to measure
     requestAnimationFrame(() => document.querySelectorAll('[data-pane]:not([hidden]) .segmented').forEach((el) => el._seg && el._seg.set(el._value())));
   }
@@ -84,11 +86,74 @@
   const current = () => LLM[s.provider] || LLM.anthropic;
   let local = null;
   document.addEventListener('section-shown', (e) => {
-    if (e.detail === 'account' && !local) local = LocalAI.picker($('local-ai'), { onChange: renderLocalFoot });
+    if (e.detail === 'account') {
+      if (!local) local = LocalAI.picker($('local-ai'), { onChange: renderLocalFoot });
+      renderRAGStatus();
+    }
   });
   function renderLocalFoot() {
     if (!local) return;
     renderActive();
+    renderRAGStatus();
+  }
+
+  async function renderRAGStatus() {
+    try {
+      const res = await api.invoke('rag:readiness');
+      if (!res) return;
+
+      // 1. Embedding Model Card
+      const emb = res.embedding_model;
+      if (emb) {
+        const tag = $('rag-emb-tag');
+        if (tag) {
+          tag.textContent = emb.label || 'Installed';
+          tag.className = `lai-tag ${emb.status === 'ready' ? '' : (emb.status === 'missing' || emb.status === 'not_installed' ? 'warn' : 'bad')}`;
+        }
+        const desc = $('rag-emb-desc');
+        if (desc) {
+          const providerStr = emb.execution_provider === 'CPUExecutionProvider' ? 'CPU' : 'GPU';
+          desc.textContent = `${emb.role} · ${emb.runtime} (${providerStr}) · ${emb.dimensions}d · ${emb.purpose}`;
+        }
+        const stEmb = $('rag-emb-status');
+        if (stEmb) {
+          stEmb.className = `status ${emb.status === 'ready' ? 'ok' : (emb.status === 'missing' || emb.status === 'not_installed' ? 'warn' : 'bad')}`;
+          stEmb.querySelector('.text').textContent = emb.label || 'Unknown';
+        }
+      }
+
+      // 2. Hybrid RAG Readiness Rows
+      const updateRow = (idPrefix, data) => {
+        const pill = $(idPrefix);
+        const hint = $(`${idPrefix}-hint`);
+        if (!pill || !data) return;
+        const cls = data.status === 'ready' ? 'ok' : (data.status === 'degraded' || data.status === 'not_ready' || data.status === 'missing' || data.status === 'not_installed' ? 'warn' : (data.status === 'stopped' ? 'dim' : 'bad'));
+        pill.className = `status ${cls}`;
+        pill.querySelector('.text').textContent = data.label || data.status;
+        if (hint && data.message) hint.textContent = data.message;
+      };
+
+      updateRow('rag-st-fts5', res.sqlite_fts5);
+      updateRow('rag-st-emb', res.embedding_model);
+      updateRow('rag-st-sem', res.semantic_retrieval);
+      updateRow('rag-st-rrf', res.rrf);
+      updateRow('rag-st-qwen', res.qwen_generation);
+      updateRow('rag-st-overall', res.overall);
+    } catch (err) {
+      console.warn('Failed to fetch RAG readiness:', err);
+      const stEmb = $('rag-emb-status');
+      if (stEmb) {
+        stEmb.className = 'status bad';
+        stEmb.querySelector('.text').textContent = 'Error';
+      }
+      const stOverall = $('rag-st-overall');
+      if (stOverall) {
+        stOverall.className = 'status bad';
+        stOverall.querySelector('.text').textContent = 'Error';
+      }
+      const hint = $('rag-st-overall-hint');
+      if (hint) hint.textContent = 'Failed to load readiness diagnostic';
+    }
   }
   UI.switchControl($('keep-loaded'), s.keepAiLoaded, (v) => update({ keepAiLoaded: v }));
   const llmKey = UI.keyField({
@@ -154,6 +219,7 @@
   $('model').addEventListener('change', async () => {
     await update({ [current().modelSetting]: $('model').value });
     renderModels();
+    renderRAGStatus();
   });
   seg('provider', () => s.provider, async (v) => { await update({ provider: v }); renderModels(); });
   seg('effort', () => s.effort, (v) => update({ effort: v }));
@@ -181,6 +247,7 @@
     st.querySelector('.text').textContent = active.id === 'local' ? 'Ready · offline capable' : 'Ready · online';
   }
   renderModels();
+  renderRAGStatus();
 
   // Voice
   const speakHint = () => { $('speak-hint').textContent = ''; };

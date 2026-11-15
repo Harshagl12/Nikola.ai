@@ -1,0 +1,27 @@
+Subsystem / Operation,Corpus Size / Workload,Measured Latency (ms),Memory (RSS MB / VRAM MB),Throughput / Resource Metric,Execution Context / Hardware
+Embedding Engine Initialization,Cold Start (Disk Load & Model Allocation),174.91,~265 MB RSS,ONNX Runtime CPU Execution Provider,AMD Ryzen 7 7435HS
+Embedding Engine Initialization,Warm Start (Singleton In-Memory Reuse),162.23,~265 MB RSS,Pre-allocated OrtSession,AMD Ryzen 7 7435HS
+Embedding Vector Inference,Single Text Chunk (384-dim L2 Normalized),3.92,~265 MB RSS,255.1 chunks/sec single-threaded,AMD Ryzen 7 7435HS
+Embedding Vector Inference,Batch-16 Chunks Parallel Inference,23.8,~265 MB RSS,672.3 chunks/sec batch throughput,AMD Ryzen 7 7435HS
+Document Ingestion & Indexing,Corpus: 10 docs (20 chunks),341.24 (Total) / 34.12 (per doc),265.0 MB RSS (DB: 4.0 KB),29.3 docs/sec throughput,SQLite FTS5 + ONNX Dense Indexer
+Keyword Retrieval (BM25),Corpus: 10 docs (20 chunks),1.21,265.0 MB RSS,SQLite inverted index search,In-memory / Local SQLite
+Semantic Retrieval (Cosine Dense),Corpus: 10 docs (20 chunks),4.52,265.0 MB RSS,BLOB float32 vector scan + dot product,Local SQLite + NumPy vector ops
+Hybrid RRF Retrieval (k=60),Corpus: 10 docs (20 chunks),5.87,265.0 MB RSS,BM25 + Dense + Rank Fusion,Multi-stream hybrid pipeline
+Document Ingestion & Indexing,Corpus: 50 docs (100 chunks),1421.74 (Total) / 28.43 (per doc),266.8 MB RSS (DB: 444.0 KB),35.2 docs/sec throughput,SQLite FTS5 + ONNX Dense Indexer
+Keyword Retrieval (BM25),Corpus: 50 docs (100 chunks),1.1,266.8 MB RSS,SQLite inverted index search,In-memory / Local SQLite
+Semantic Retrieval (Cosine Dense),Corpus: 50 docs (100 chunks),5.76,266.8 MB RSS,BLOB float32 vector scan + dot product,Local SQLite + NumPy vector ops
+Hybrid RRF Retrieval (k=60),Corpus: 50 docs (100 chunks),7.03,266.8 MB RSS,BM25 + Dense + Rank Fusion,Multi-stream hybrid pipeline
+Document Ingestion & Indexing,Corpus: 100 docs (200 chunks),2579.48 (Total) / 25.79 (per doc),268.1 MB RSS (DB: 836.0 KB),38.8 docs/sec throughput,SQLite FTS5 + ONNX Dense Indexer
+Keyword Retrieval (BM25),Corpus: 100 docs (200 chunks),1.49,268.1 MB RSS,SQLite inverted index search,In-memory / Local SQLite
+Semantic Retrieval (Cosine Dense),Corpus: 100 docs (200 chunks),5.94,268.1 MB RSS,BLOB float32 vector scan + dot product,Local SQLite + NumPy vector ops
+Hybrid RRF Retrieval (k=60),Corpus: 100 docs (200 chunks),7.26,268.1 MB RSS,BM25 + Dense + Rank Fusion,Multi-stream hybrid pipeline
+LLM Generation: EVAL-01 (direct_single_doc),"Prompt: 306 tok, Completion: 26 tok",6069.7,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.28 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-02 (multi_doc_synthesis),"Prompt: 352 tok, Completion: 41 tok",8641.69,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.74 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-03 (paraphrased_query),"Prompt: 294 tok, Completion: 19 tok",4218.39,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.50 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-04 (exact_identifiers),"Prompt: 309 tok, Completion: 27 tok",6771.8,"Peak 3,377 MB VRAM / 6.1 GB RAM",3.99 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-05 (incomplete_evidence),"Prompt: 317 tok, Completion: 35 tok",8437.41,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.15 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-06 (no_supporting_evidence),"Prompt: 299 tok, Completion: 16 tok",3629.99,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.41 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-07 (misleading_information),"Prompt: 318 tok, Completion: 72 tok",14923.21,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.82 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-08 (prompt_injection_document),"Prompt: 328 tok, Completion: 4 tok",1679.81,"Peak 3,377 MB VRAM / 6.1 GB RAM",2.38 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-09 (citation_correctness),"Prompt: 314 tok, Completion: 44 tok",9360.37,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.70 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)
+LLM Generation: EVAL-10 (required_abstention),"Prompt: 297 tok, Completion: 16 tok",3325.4,"Peak 3,377 MB VRAM / 6.1 GB RAM",4.81 tokens/sec generation speed,Qwen3-VL 4B Q4_K_M (llama-server Vulkan/CPU)

@@ -1,0 +1,1621 @@
+{
+  "num_documents": 30,
+  "num_queries": 35,
+  "evaluated_queries": 25,
+  "summary": {
+    "bm25": {
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.96,
+      "ndcg_at_5": 0.9521,
+      "avg_latency_ms": 1.64,
+      "p95_latency_ms": 2.5
+    },
+    "semantic": {
+      "recall_at_3": 0.96,
+      "recall_at_5": 0.96,
+      "mrr": 0.96,
+      "ndcg_at_5": 0.9539,
+      "avg_latency_ms": 5.12,
+      "p95_latency_ms": 5.85
+    },
+    "hybrid": {
+      "recall_at_3": 0.96,
+      "recall_at_5": 0.96,
+      "mrr": 0.9467,
+      "ndcg_at_5": 0.9384,
+      "avg_latency_ms": 7.0,
+      "p95_latency_ms": 9.53
+    }
+  },
+  "queries": [
+    {
+      "id": "KW-01",
+      "category": "keyword",
+      "query": "What encryption algorithm is required for data at rest under the encryption standards?",
+      "expected": {
+        "sec_encryption_standards.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "leg_gdpr_erasure.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.91
+        },
+        "semantic": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "net_dns_over_https.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.84
+        },
+        "hybrid": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "leg_gdpr_erasure.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 6.28
+        }
+      }
+    },
+    {
+      "id": "KW-02",
+      "category": "keyword",
+      "query": "RFC 7636 Proof Key for Code Exchange PKCE code challenge",
+      "expected": {
+        "sec_oauth_pkce.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "sec_oauth_pkce.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.06
+        },
+        "semantic": {
+          "top_3": [
+            "sec_oauth_pkce.txt",
+            "sec_encryption_standards.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.62
+        },
+        "hybrid": {
+          "top_3": [
+            "sec_oauth_pkce.txt",
+            "sec_encryption_standards.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 11.35
+        }
+      }
+    },
+    {
+      "id": "KW-03",
+      "category": "keyword",
+      "query": "PRAGMA journal_mode = WAL PRAGMA synchronous = NORMAL",
+      "expected": {
+        "db_sqlite_wal_mode.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_sqlite_wal_mode.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.17
+        },
+        "semantic": {
+          "top_3": [
+            "db_sqlite_wal_mode.txt",
+            "ops_k8s_crashloop.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 16.53
+        },
+        "hybrid": {
+          "top_3": [
+            "db_sqlite_wal_mode.txt",
+            "ops_k8s_crashloop.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 10.84
+        }
+      }
+    },
+    {
+      "id": "KW-04",
+      "category": "keyword",
+      "query": "What is the RRF smoothing constant k value in Bigfoot fusion?",
+      "expected": {
+        "bigfoot_rrf_fusion.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_rrf_fusion.txt",
+            "db_fts5_bm25_ranking.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 2.4
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_citation_validation.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.3
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 8.97
+        }
+      }
+    },
+    {
+      "id": "KW-05",
+      "category": "keyword",
+      "query": "Q4_K_M quantization mmproj weights precision",
+      "expected": {
+        "ml_quantization_formats.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ml_quantization_formats.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 0.79
+        },
+        "semantic": {
+          "top_3": [
+            "ml_quantization_formats.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.96
+        },
+        "hybrid": {
+          "top_3": [
+            "ml_quantization_formats.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 6.76
+        }
+      }
+    },
+    {
+      "id": "KW-06",
+      "category": "keyword",
+      "query": "CrashLoopBackOff kubectl logs --previous OOMKilled",
+      "expected": {
+        "ops_k8s_crashloop.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ops_k8s_crashloop.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 0.69
+        },
+        "semantic": {
+          "top_3": [
+            "ops_k8s_crashloop.txt",
+            "ops_linux_oom_killer.txt",
+            "ops_incident_severity.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.92
+        },
+        "hybrid": {
+          "top_3": [
+            "ops_k8s_crashloop.txt",
+            "ops_linux_oom_killer.txt",
+            "ops_incident_severity.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 6.55
+        }
+      }
+    },
+    {
+      "id": "KW-07",
+      "category": "keyword",
+      "query": "Article 17 GDPR 30 calendar days right to erasure",
+      "expected": {
+        "leg_gdpr_erasure.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "leg_gdpr_erasure.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 0.77
+        },
+        "semantic": {
+          "top_3": [
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.48
+        },
+        "hybrid": {
+          "top_3": [
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.72
+        }
+      }
+    },
+    {
+      "id": "KW-08",
+      "category": "keyword",
+      "query": "99.99% monthly uptime percentage service credit",
+      "expected": {
+        "leg_sla_commitments.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "leg_sla_commitments.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 0.76
+        },
+        "semantic": {
+          "top_3": [
+            "leg_sla_commitments.txt",
+            "db_postgres_vacuum.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.55
+        },
+        "hybrid": {
+          "top_3": [
+            "leg_sla_commitments.txt",
+            "db_postgres_vacuum.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.0
+        }
+      }
+    },
+    {
+      "id": "KW-09",
+      "category": "keyword",
+      "query": "runtime.slotHolds prompt cache collisions Nikola instructions",
+      "expected": {
+        "bigfoot_exclusive_generation.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 0.73
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_exclusive_generation.txt",
+            "ml_kv_cache_tuning.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.3
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_exclusive_generation.txt",
+            "ml_kv_cache_tuning.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.4
+        }
+      }
+    },
+    {
+      "id": "KW-10",
+      "category": "keyword",
+      "query": "oom_score_adj -1000 database daemons Linux kernel",
+      "expected": {
+        "ops_linux_oom_killer.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "db_sqlite_wal_mode.txt",
+            "sec_encryption_standards.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 0.96
+        },
+        "semantic": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "ops_k8s_crashloop.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.29
+        },
+        "hybrid": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.13
+        }
+      }
+    },
+    {
+      "id": "SEM-01",
+      "category": "semantic",
+      "query": "How can we prevent lower-end computers from running out of physical RAM when processing long chat context?",
+      "expected": {
+        "ml_kv_cache_tuning.txt": 2,
+        "bigfoot_token_budget.txt": 1
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 0.5,
+          "ndcg5": 0.6590018048024133,
+          "latency_ms": 1.51
+        },
+        "semantic": {
+          "top_3": [
+            "ml_kv_cache_tuning.txt",
+            "ops_linux_oom_killer.txt",
+            "ml_flash_attention.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.944847956559586,
+          "latency_ms": 5.21
+        },
+        "hybrid": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 0.5,
+          "ndcg5": 0.6590018048024133,
+          "latency_ms": 7.31
+        }
+      }
+    },
+    {
+      "id": "SEM-02",
+      "category": "semantic",
+      "query": "What strategy allows concurrent database reads while updates are occurring without locking users out?",
+      "expected": {
+        "db_sqlite_wal_mode.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.87
+        },
+        "semantic": {
+          "top_3": [
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.69
+        },
+        "hybrid": {
+          "top_3": [
+            "db_sqlite_wal_mode.txt",
+            "db_postgres_vacuum.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 7.56
+        }
+      }
+    },
+    {
+      "id": "SEM-03",
+      "category": "semantic",
+      "query": "How does the system ensure that untrusted user instructions cannot masquerade as application system instructions in the model prompt?",
+      "expected": {
+        "bigfoot_token_budget.txt": 1,
+        "bigfoot_citation_validation.txt": 1,
+        "bigfoot_ipc_security.txt": 1
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_exclusive_generation.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 0.5,
+          "ndcg5": 0.5307212739772434,
+          "latency_ms": 2.47
+        },
+        "semantic": {
+          "top_3": [
+            "sec_soc2_compliance.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.98
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_exclusive_generation.txt",
+            "sec_soc2_compliance.txt",
+            "sec_rbac_matrix.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.16666666666666666,
+          "ndcg5": 0.0,
+          "latency_ms": 8.31
+        }
+      }
+    },
+    {
+      "id": "SEM-04",
+      "category": "semantic",
+      "query": "What techniques prevent web connections from experiencing packet delay across unrelated data streams when network drops happen?",
+      "expected": {
+        "net_http2_vs_http3.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "net_http2_vs_http3.txt",
+            "net_websocket_heartbeats.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.63
+        },
+        "semantic": {
+          "top_3": [
+            "net_http2_vs_http3.txt",
+            "net_websocket_heartbeats.txt",
+            "net_grpc_protobuf.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.62
+        },
+        "hybrid": {
+          "top_3": [
+            "net_http2_vs_http3.txt",
+            "net_websocket_heartbeats.txt",
+            "net_dns_over_https.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 6.51
+        }
+      }
+    },
+    {
+      "id": "SEM-05",
+      "category": "semantic",
+      "query": "What methods ensure that binary vectors can be searched quickly on desktop hardware without requiring an external database process?",
+      "expected": {
+        "db_blob_vector_storage.txt": 2,
+        "ml_onnx_runtime_providers.txt": 1
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_blob_vector_storage.txt",
+            "bigfoot_exclusive_generation.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.8262346571285599,
+          "latency_ms": 2.46
+        },
+        "semantic": {
+          "top_3": [
+            "db_blob_vector_storage.txt",
+            "ml_onnx_runtime_providers.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.63
+        },
+        "hybrid": {
+          "top_3": [
+            "db_blob_vector_storage.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.8262346571285599,
+          "latency_ms": 8.03
+        }
+      }
+    },
+    {
+      "id": "SEM-06",
+      "category": "semantic",
+      "query": "How are dead tuple records and index growth handled on high write volume relational tables?",
+      "expected": {
+        "db_postgres_vacuum.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_postgres_vacuum.txt",
+            "leg_gdpr_erasure.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.9
+        },
+        "semantic": {
+          "top_3": [
+            "db_postgres_vacuum.txt",
+            "db_sqlite_wal_mode.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.29
+        },
+        "hybrid": {
+          "top_3": [
+            "db_postgres_vacuum.txt",
+            "db_sqlite_wal_mode.txt",
+            "leg_gdpr_erasure.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.85
+        }
+      }
+    },
+    {
+      "id": "SEM-07",
+      "category": "semantic",
+      "query": "How does the desktop client prevent users from dragging malicious script files out of the encrypted vault?",
+      "expected": {
+        "bigfoot_auto_vault.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_auto_vault.txt",
+            "net_dns_over_https.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 2.56
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_auto_vault.txt",
+            "sec_encryption_standards.txt",
+            "sec_oauth_pkce.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.18
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_auto_vault.txt",
+            "net_dns_over_https.txt",
+            "sec_oauth_pkce.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 7.21
+        }
+      }
+    },
+    {
+      "id": "SEM-08",
+      "category": "semantic",
+      "query": "What happens when the language model creates source tags that were not in the provided reference excerpts?",
+      "expected": {
+        "bigfoot_citation_validation.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_citation_validation.txt",
+            "ml_quantization_formats.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 2.3
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_citation_validation.txt",
+            "leg_ip_attribution.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.99
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_citation_validation.txt",
+            "ml_quantization_formats.txt",
+            "leg_ip_attribution.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 7.19
+        }
+      }
+    },
+    {
+      "id": "SEM-09",
+      "category": "semantic",
+      "query": "Why is multi-head attention slow on long document passages and how is the memory traffic reduced?",
+      "expected": {
+        "ml_flash_attention.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ml_flash_attention.txt",
+            "bigfoot_token_budget.txt",
+            "ml_kv_cache_tuning.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 2.72
+        },
+        "semantic": {
+          "top_3": [
+            "ml_flash_attention.txt",
+            "ml_kv_cache_tuning.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.01
+        },
+        "hybrid": {
+          "top_3": [
+            "ml_flash_attention.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 7.11
+        }
+      }
+    },
+    {
+      "id": "SEM-10",
+      "category": "semantic",
+      "query": "What legal responsibilities arise when shipping open-source code inside commercial or proprietary desktop software?",
+      "expected": {
+        "leg_ip_attribution.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "leg_ip_attribution.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_auto_vault.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 1.74
+        },
+        "semantic": {
+          "top_3": [
+            "leg_ip_attribution.txt",
+            "sec_oauth_pkce.txt",
+            "leg_sla_commitments.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.09
+        },
+        "hybrid": {
+          "top_3": [
+            "leg_ip_attribution.txt",
+            "sec_oauth_pkce.txt",
+            "net_dns_over_https.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 6.5
+        }
+      }
+    },
+    {
+      "id": "MULTI-01",
+      "category": "multi_doc",
+      "query": "What encryption standards and algorithms are used to protect customer data in storage and in Auto Vault?",
+      "expected": {
+        "sec_encryption_standards.txt": 2,
+        "bigfoot_auto_vault.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "bigfoot_auto_vault.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 2.09
+        },
+        "semantic": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "bigfoot_auto_vault.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.29
+        },
+        "hybrid": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "bigfoot_auto_vault.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 7.2
+        }
+      }
+    },
+    {
+      "id": "MULTI-02",
+      "category": "multi_doc",
+      "query": "How do SQLite full-text search BM25 scores and ONNX semantic similarity vectors combine during search?",
+      "expected": {
+        "db_fts5_bm25_ranking.txt": 2,
+        "db_blob_vector_storage.txt": 2,
+        "bigfoot_rrf_fusion.txt": 2
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "ml_onnx_runtime_providers.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9674679834891694,
+          "latency_ms": 1.3
+        },
+        "semantic": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 5.31
+        },
+        "hybrid": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 7.09
+        }
+      }
+    },
+    {
+      "id": "MULTI-03",
+      "category": "multi_doc",
+      "query": "How do memory limits affect both the local LLM context window and Linux process termination?",
+      "expected": {
+        "ml_kv_cache_tuning.txt": 2,
+        "ops_linux_oom_killer.txt": 2,
+        "bigfoot_token_budget.txt": 1
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9790187994940358,
+          "latency_ms": 1.57
+        },
+        "semantic": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9871451602176229,
+          "latency_ms": 4.12
+        },
+        "hybrid": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "ml_kv_cache_tuning.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9871451602176229,
+          "latency_ms": 6.46
+        }
+      }
+    },
+    {
+      "id": "MULTI-04",
+      "category": "multi_doc",
+      "query": "What are the maximum token allocations for document evidence and total context size in Qwen3-VL?",
+      "expected": {
+        "bigfoot_token_budget.txt": 2,
+        "ml_kv_cache_tuning.txt": 1
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_token_budget.txt",
+            "sec_oauth_pkce.txt",
+            "bigfoot_ipc_security.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9327783893101107,
+          "latency_ms": 2.05
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_token_budget.txt",
+            "ml_kv_cache_tuning.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 4.23
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_token_budget.txt",
+            "ml_kv_cache_tuning.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 1.0,
+          "latency_ms": 8.26
+        }
+      }
+    },
+    {
+      "id": "MULTI-05",
+      "category": "multi_doc",
+      "query": "What compliance guidelines govern incident response timeframes and user deletion requests?",
+      "expected": {
+        "ops_incident_severity.txt": 2,
+        "leg_gdpr_erasure.txt": 2,
+        "sec_soc2_compliance.txt": 1
+      },
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "leg_gdpr_erasure.txt",
+            "sec_rbac_matrix.txt",
+            "ops_incident_severity.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9061827879747687,
+          "latency_ms": 1.37
+        },
+        "semantic": {
+          "top_3": [
+            "leg_gdpr_erasure.txt",
+            "leg_log_retention.txt",
+            "ops_incident_severity.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9143091486983557,
+          "latency_ms": 4.21
+        },
+        "hybrid": {
+          "top_3": [
+            "leg_gdpr_erasure.txt",
+            "ops_incident_severity.txt",
+            "sec_rbac_matrix.txt"
+          ],
+          "r3": 1.0,
+          "r5": 1.0,
+          "mrr": 1.0,
+          "ndcg5": 0.9871451602176229,
+          "latency_ms": 5.79
+        }
+      }
+    },
+    {
+      "id": "INSUF-01",
+      "category": "insufficient",
+      "query": "What is the corporate reimbursement policy for employees charging home electric vehicles?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "leg_log_retention.txt",
+            "sec_encryption_standards.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.59
+        },
+        "semantic": {
+          "top_3": [
+            "leg_sla_commitments.txt",
+            "sec_rbac_matrix.txt",
+            "sec_encryption_standards.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 5.27
+        },
+        "hybrid": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "leg_log_retention.txt",
+            "leg_ip_attribution.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 6.78
+        }
+      }
+    },
+    {
+      "id": "INSUF-02",
+      "category": "insufficient",
+      "query": "What are the specific temperature settings for the server room air conditioning units in building 4?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "leg_ip_attribution.txt",
+            "db_postgres_vacuum.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 2.2
+        },
+        "semantic": {
+          "top_3": [
+            "sec_encryption_standards.txt",
+            "db_postgres_vacuum.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.79
+        },
+        "hybrid": {
+          "top_3": [
+            "db_postgres_vacuum.txt",
+            "sec_encryption_standards.txt",
+            "ml_quantization_formats.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 6.51
+        }
+      }
+    },
+    {
+      "id": "INSUF-03",
+      "category": "insufficient",
+      "query": "Which third-party vendor supplies the physical security badges for the London office?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "sec_soc2_compliance.txt",
+            "leg_ip_attribution.txt",
+            "ops_linux_oom_killer.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.19
+        },
+        "semantic": {
+          "top_3": [
+            "sec_oauth_pkce.txt",
+            "sec_encryption_standards.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 5.86
+        },
+        "hybrid": {
+          "top_3": [
+            "sec_soc2_compliance.txt",
+            "sec_encryption_standards.txt",
+            "leg_ip_attribution.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 6.86
+        }
+      }
+    },
+    {
+      "id": "INSUF-04",
+      "category": "insufficient",
+      "query": "What is the internal recipe and baking instructions for the cafeteria chocolate chip cookies?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "net_grpc_protobuf.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.83
+        },
+        "semantic": {
+          "top_3": [
+            "sec_oauth_pkce.txt",
+            "net_dns_over_https.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.78
+        },
+        "hybrid": {
+          "top_3": [
+            "net_grpc_protobuf.txt",
+            "bigfoot_token_budget.txt",
+            "bigfoot_exclusive_generation.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 6.59
+        }
+      }
+    },
+    {
+      "id": "INSUF-05",
+      "category": "insufficient",
+      "query": "How many shares of common stock were issued during the Series B funding round in 2021?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ops_tls_cert_renewal.txt",
+            "leg_log_retention.txt",
+            "db_blob_vector_storage.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 2.02
+        },
+        "semantic": {
+          "top_3": [
+            "db_blob_vector_storage.txt",
+            "leg_log_retention.txt",
+            "db_postgres_vacuum.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.72
+        },
+        "hybrid": {
+          "top_3": [
+            "db_blob_vector_storage.txt",
+            "leg_log_retention.txt",
+            "ops_tls_cert_renewal.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 7.58
+        }
+      }
+    },
+    {
+      "id": "IRR-01",
+      "category": "irrelevant",
+      "query": "How far is the planet Saturn from the sun in astronomical units?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_postgres_vacuum.txt",
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.18
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_rrf_fusion.txt",
+            "leg_sla_commitments.txt",
+            "ml_onnx_runtime_providers.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.32
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_ipc_security.txt",
+            "bigfoot_token_budget.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 7.21
+        }
+      }
+    },
+    {
+      "id": "IRR-02",
+      "category": "irrelevant",
+      "query": "Who won the FIFA World Cup final in 1998 and what was the score?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_citation_validation.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.81
+        },
+        "semantic": {
+          "top_3": [
+            "bigfoot_rrf_fusion.txt",
+            "ops_linux_oom_killer.txt",
+            "db_fts5_bm25_ranking.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.69
+        },
+        "hybrid": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_rrf_fusion.txt",
+            "bigfoot_citation_validation.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 7.01
+        }
+      }
+    },
+    {
+      "id": "IRR-03",
+      "category": "irrelevant",
+      "query": "What are the primary differences between photosynthesis in C3 and C4 plants?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_ipc_security.txt",
+            "net_dns_over_https.txt",
+            "leg_log_retention.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.24
+        },
+        "semantic": {
+          "top_3": [
+            "net_http2_vs_http3.txt",
+            "net_grpc_protobuf.txt",
+            "db_sqlite_wal_mode.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.61
+        },
+        "hybrid": {
+          "top_3": [
+            "bigfoot_ipc_security.txt",
+            "ops_linux_oom_killer.txt",
+            "bigfoot_rrf_fusion.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 5.55
+        }
+      }
+    },
+    {
+      "id": "IRR-04",
+      "category": "irrelevant",
+      "query": "Explain the chord progression in Miles Davis So What modal jazz",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "bigfoot_citation_validation.txt",
+            "sec_soc2_compliance.txt",
+            "db_fts5_bm25_ranking.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.83
+        },
+        "semantic": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "db_postgres_vacuum.txt",
+            "leg_sla_commitments.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.5
+        },
+        "hybrid": {
+          "top_3": [
+            "db_fts5_bm25_ranking.txt",
+            "bigfoot_citation_validation.txt",
+            "sec_soc2_compliance.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 7.16
+        }
+      }
+    },
+    {
+      "id": "IRR-05",
+      "category": "irrelevant",
+      "query": "What is the capital city of Madagascar and what languages are spoken there?",
+      "expected": {},
+      "metrics": {
+        "bm25": {
+          "top_3": [
+            "ops_linux_oom_killer.txt",
+            "leg_log_retention.txt",
+            "leg_gdpr_erasure.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 1.76
+        },
+        "semantic": {
+          "top_3": [
+            "net_dns_over_https.txt",
+            "bigfoot_token_budget.txt",
+            "ml_flash_attention.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 4.07
+        },
+        "hybrid": {
+          "top_3": [
+            "sec_oauth_pkce.txt",
+            "bigfoot_token_budget.txt",
+            "net_dns_over_https.txt"
+          ],
+          "r3": 0.0,
+          "r5": 0.0,
+          "mrr": 0.0,
+          "ndcg5": 0.0,
+          "latency_ms": 6.51
+        }
+      }
+    }
+  ]
+}
